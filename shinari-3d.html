@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHINARI-3D — in development</title>
+<meta name="description" content="SHINARI-3D is in development and has not been released.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0F16">
+<meta property="og:title" content="SHINARI-3D — in development">
+<meta property="og:description" content="SHINARI-3D is in development and has not been released.">
+<meta property="og:type" content="website">
+<!-- DEPLOY: og:url / og:image / canonical -->
+<meta property="og:url" content="https://shinari-dic.github.io/shinari-3d.html">
+<meta property="og:image" content="https://shinari-dic.github.io/assets/brand/og-shinari.png">
+<link rel="canonical" href="https://shinari-dic.github.io/shinari-3d.html">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<input class="lang-radio" type="radio" name="lang" id="lang-ja" value="ja" checked>
+<input class="lang-radio" type="radio" name="lang" id="lang-en" value="en">
+<script src="assets/site.js"></script>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">SHINARI</a>
+    <nav class="nav-main" aria-label="SHINARI">
+      <a href="shinari-2d.html">SHINARI-2D</a>
+      <a href="shinari-3d.html" aria-current="page">SHINARI-3D</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-link" href="https://github.com/SHINARI-DIC/SHINARI-2D">GitHub <span aria-hidden="true">↗</span></a>
+      <div class="lang-switch"><label for="lang-ja" lang="ja">日本語</label><span class="sep" aria-hidden="true"></span><label for="lang-en" lang="en">English</label></div>
+      <!-- RELEASE -->
+      <a class="btn btn--primary btn--sm header-dl" href="https://github.com/SHINARI-DIC/SHINARI-2D/releases/tag/v1.28.6"><span data-lang="ja" lang="ja">ダウンロード</span><span data-lang="en" lang="en">Download</span></a>
+      <details class="menu">
+        <summary><span class="menu-icon" aria-hidden="true"></span><span data-lang="ja" lang="ja">メニュー</span><span data-lang="en" lang="en">Menu</span></summary>
+        <div class="menu-panel">
+          <ul>
+            <li><a href="shinari-2d.html">SHINARI-2D</a></li>
+            <li><a href="shinari-3d.html" aria-current="page">SHINARI-3D</a></li>
+            <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D">GitHub <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<!-- RELEASE -->
+<noscript><p class="noscript-note" lang="en">English: see the <a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/README.md">user guide on GitHub <span aria-hidden="true">↗</span></a></p></noscript>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero-solo">
+      <div class="product-title">
+        <img src="assets/brand/shinari-3d-logo-official.png" width="227" height="192" alt="">
+        <div>
+          <h1 class="display" id="hero-title" lang="en">SHINARI-3D</h1>
+          <span class="badge badge--dev"><span data-lang="ja" lang="ja">開発中・未公開</span><span data-lang="en" lang="en">In development — not released</span></span>
+        </div>
+      </div>
+      <p class="lead" data-lang="ja" lang="ja">SHINARI-3D は開発中です。配布はまだなく、公開リポジトリもありません。公開日は決まっていません。</p>
+      <p class="lead" data-lang="en" lang="en">SHINARI-3D is in development. It is not yet distributed, there is no public repository, and no release date has been set.</p>
+      <div class="actions">
+        <a class="btn btn--secondary" href="shinari-2d.html"><span data-lang="ja" lang="ja">公開済みの SHINARI-2D を見る</span><span data-lang="en" lang="en">See SHINARI-2D, which is available now</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--raised" aria-labelledby="build-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="build-title"><span data-lang="ja" lang="ja">作っているもの</span><span data-lang="en" lang="en">What is being built</span></h2>
+      <p data-lang="ja" lang="ja">SHINARI-3D は、SHINARI-2D から分かれた別のアプリです。2D の解析を内に持ち、2 つの視点からの 3 次元の表面再構成と、時間方向の掃引による体積の表示を加えます。</p>
+      <p data-lang="en" lang="en">SHINARI-3D is a separate application that branched from SHINARI-2D. It includes the 2D analysis and adds three-dimensional surface reconstruction from two views and a volume display built by sweeping along time.</p>
+    </div>
+    <ol class="grid-3 build-steps">
+      <li class="card">
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3><span data-lang="ja" lang="ja">2 つの視点を、それぞれ 2D で解析する</span><span data-lang="en" lang="en">Analyze each of the two views in 2D</span></h3>
+        <p data-lang="ja" lang="ja">各視点の動画または画像列を 2D DIC で解析し、プロジェクト（<code>.dicproj</code>）として保存します。視点ごとに追跡の品質を確かめてから次へ進めます。</p>
+        <p data-lang="en" lang="en">Each view's video or image sequence is analyzed with 2D DIC and saved as a project (<code>.dicproj</code>), so the tracking quality of each view can be checked first.</p>
+      </li>
+      <li class="card">
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3><span data-lang="ja" lang="ja">2 つのプロジェクトから表面を再構成する</span><span data-lang="en" lang="en">Reconstruct the surface from the two projects</span></h3>
+        <p data-lang="ja" lang="ja">解析済みの 2 つのプロジェクトを入力にして、表面の 3 次元の変位とひずみを再構成します。</p>
+        <p data-lang="en" lang="en">The two analyzed projects are the input for reconstructing three-dimensional surface displacement and strain.</p>
+      </li>
+      <li class="card">
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3><span data-lang="ja" lang="ja">表面と断面で確かめる</span><span data-lang="en" lang="en">Review surfaces and sections</span></h3>
+        <p data-lang="ja" lang="ja">表面の時系列を、既知の移動の条件で空間へ並べ、体積の断面と 3D のブロックで確かめます。</p>
+        <p data-lang="en" lang="en">The surface time series can be arranged in space under a known motion condition and reviewed as volume sections and a 3D block.</p>
+      </li>
+    </ol>
+    <div class="note">
+      <p data-lang="ja" lang="ja">開発中のため、機能、画面、ファイルの形式は公開までに変わることがあります。このページには、測定の精度や性能の数値を載せていません。</p>
+      <p data-lang="en" lang="en">Because it is in development, features, screens, and file formats may change before release. This page gives no figures for measurement accuracy or performance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="screens-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="screens-title"><span data-lang="ja" lang="ja">開発版の画面</span><span data-lang="en" lang="en">Screens from the development version</span></h2>
+    </div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <div class="shot-frame">
+          <picture data-lang="ja" lang="ja">
+            <source media="(max-width: 719px)" srcset="assets/shots/ja/s31-narrow.webp" width="960" height="838">
+            <img src="assets/shots/ja/s31.webp" width="1920" height="1211" loading="lazy" alt="SHINARI-3D 開発版の 3D解析タブ。表面の 3D 表示とカラーバー">
+          </picture>
+          <picture data-lang="en" lang="en">
+            <source media="(max-width: 719px)" srcset="assets/shots/en/s31-narrow.webp" width="960" height="838">
+            <img src="assets/shots/en/s31.webp" width="1920" height="1211" loading="lazy" alt="SHINARI-3D development version, 3D analysis tab: 3D surface view with the color bar">
+          </picture>
+        </div>
+        <figcaption><span data-lang="ja" lang="ja">［3D解析］タブ。表面の 3D 表示。開発版（v0.49.3）の画面。表示しているのはロゴ用に作ったデータで、測定結果ではありません。</span><span data-lang="en" lang="en"><strong>3D analysis</strong> tab, 3D surface view. Development version (v0.49.3). The data shown were made for the logo and are not a measurement.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <picture data-lang="ja" lang="ja">
+            <source media="(max-width: 719px)" srcset="assets/shots/ja/s32-narrow.webp" width="960" height="573">
+            <img src="assets/shots/ja/s32.webp" width="1920" height="1146" loading="lazy" alt="SHINARI-3D 開発版の再構成ビュータブ。3D のブロックと xy・xz・yz の断面">
+          </picture>
+          <picture data-lang="en" lang="en">
+            <source media="(max-width: 719px)" srcset="assets/shots/en/s32-narrow.webp" width="960" height="573">
+            <img src="assets/shots/en/s32.webp" width="1920" height="1146" loading="lazy" alt="SHINARI-3D development version, Reconstruction view tab: 3D block with xy, xz, and yz sections">
+          </picture>
+        </div>
+        <figcaption><span data-lang="ja" lang="ja">［再構成ビュー］タブ。3D のブロックと xy・xz・yz の断面。開発版（v0.49.3）の画面。表示しているのはロゴ用に作ったデータで、測定結果ではありません。</span><span data-lang="en" lang="en"><strong>Reconstruction view</strong> tab, 3D block with xy, xz, and yz sections. Development version (v0.49.3). The data shown were made for the logo and are not a measurement.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <picture data-lang="ja" lang="ja">
+            <source media="(max-width: 719px)" srcset="assets/shots/ja/s33-narrow.webp" width="760" height="1290">
+            <img src="assets/shots/ja/s33.webp" width="1920" height="1238" loading="lazy" alt="SHINARI-3D 開発版の 3D解析タブ。トップビュー（塗りつぶし）と断面ビュー（X断面）">
+          </picture>
+          <picture data-lang="en" lang="en">
+            <source media="(max-width: 719px)" srcset="assets/shots/en/s33-narrow.webp" width="760" height="1290">
+            <img src="assets/shots/en/s33.webp" width="1920" height="1238" loading="lazy" alt="SHINARI-3D development version, 3D analysis tab: Top view (Fill) and Slice view (X slice)">
+          </picture>
+        </div>
+        <figcaption><span data-lang="ja" lang="ja">［3D解析］タブ。［トップビュー］と［断面ビュー］。開発版（v0.49.3）の画面。表示しているのはロゴ用に作ったデータで、測定結果ではありません。</span><span data-lang="en" lang="en"><strong>3D analysis</strong> tab, <strong>Top view</strong> and <strong>Slice view</strong>. Development version (v0.49.3). The data shown were made for the logo and are not a measurement.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="section section--raised closing">
+  <div class="container">
+    <p class="closing-text"><span class="pending-announce" data-pending="announce"><span data-lang="ja" lang="ja">公開したら、このページと GitHub でお知らせします。</span><span data-lang="en" lang="en">When SHINARI-3D is released, it will be announced on this page and on GitHub. </span></span><span data-lang="ja" lang="ja">いま使えるのは SHINARI-2D です。</span><span data-lang="en" lang="en">SHINARI-2D is available now.</span></p>
+    <div class="actions">
+      <a class="btn btn--primary" href="shinari-2d.html"><span data-lang="ja" lang="ja">SHINARI-2D を見る</span><span data-lang="en" lang="en">Go to SHINARI-2D</span></a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p class="footer-brand" lang="en">SHINARI</p>
+        <p lang="en">Software Harnessing Images for Numerical Analysis and Result Interpretation</p>
+        <p class="footer-credit"><span data-lang="ja" lang="ja">開発: Shin Ito、Toshiaki Nishi、Takeshi Yamaguchi</span><span data-lang="en" lang="en">Developed by Shin Ito, Toshiaki Nishi, and Takeshi Yamaguchi</span><span class="affiliation" data-pending="affiliation"><span data-lang="ja" lang="ja">（東北大学大学院工学研究科）</span><span data-lang="en" lang="en"> (Graduate School of Engineering, Tohoku University)</span></span></p>
+      </div>
+      <nav class="footer-col" aria-labelledby="ft-products">
+        <h2 class="footer-title" id="ft-products"><span data-lang="ja" lang="ja">製品</span><span data-lang="en" lang="en">Products</span></h2>
+        <ul>
+          <li><a href="shinari-2d.html">SHINARI-2D</a></li>
+          <li><a href="shinari-3d.html" aria-current="page">SHINARI-3D</a><span class="badge badge--dev"><span data-lang="ja" lang="ja">開発中</span><span data-lang="en" lang="en">In development</span></span></li>
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/releases">Releases&nbsp;<span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="ft-docs">
+        <h2 class="footer-title" id="ft-docs"><span data-lang="ja" lang="ja">資料</span><span data-lang="en" lang="en">Resources</span></h2>
+        <ul>
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D"><span data-lang="ja" lang="ja">GitHub リポジトリ</span><span data-lang="en" lang="en">GitHub repository</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/README.md"><span data-lang="ja" lang="ja">利用ガイド（英語）</span><span data-lang="en" lang="en">User guide (English)</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/GETTING_STARTED_JA.md"><span data-lang="ja" lang="ja">導入ガイド（日本語）</span><span data-lang="en" lang="en">Getting-started guide (Japanese)</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/Validation_Test_Dataset/idics_official_validation_v1/public_results/README.md"><span data-lang="ja" lang="ja">公開ベンチマーク報告</span><span data-lang="en" lang="en">Public benchmark report</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.24852134"><span data-lang="ja" lang="ja">Zenodo（DOI）</span><span data-lang="en" lang="en">Zenodo (DOI)</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/issues">Issues&nbsp;<span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-bottom" lang="en">© 2026 Shin Ito, Toshiaki Nishi, and Takeshi Yamaguchi.</p>
+  </div>
+</footer>
+</body>
+</html>

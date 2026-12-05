@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHINARI — Digital image correlation software</title>
+<!-- RELEASE -->
+<meta name="description" content="SHINARI is research software for digital image correlation (DIC). SHINARI-2D 1.28.6 is an open-source Windows application for 2D DIC. SHINARI-3D is in development.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0F16">
+<meta property="og:title" content="SHINARI — Digital image correlation software">
+<!-- RELEASE -->
+<meta property="og:description" content="SHINARI is research software for digital image correlation (DIC). SHINARI-2D 1.28.6 is an open-source Windows application for 2D DIC. SHINARI-3D is in development.">
+<meta property="og:type" content="website">
+<!-- DEPLOY: og:url / og:image / canonical -->
+<meta property="og:url" content="https://shinari-dic.github.io/">
+<meta property="og:image" content="https://shinari-dic.github.io/assets/brand/og-shinari.png">
+<link rel="canonical" href="https://shinari-dic.github.io/">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<input class="lang-radio" type="radio" name="lang" id="lang-ja" value="ja" checked>
+<input class="lang-radio" type="radio" name="lang" id="lang-en" value="en">
+<script src="assets/site.js"></script>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-current="page">SHINARI</a>
+    <nav class="nav-main" aria-label="SHINARI">
+      <a href="shinari-2d.html">SHINARI-2D</a>
+      <a href="shinari-3d.html">SHINARI-3D</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-link" href="https://github.com/SHINARI-DIC/SHINARI-2D">GitHub <span aria-hidden="true">↗</span></a>
+      <div class="lang-switch"><label for="lang-ja" lang="ja">日本語</label><span class="sep" aria-hidden="true"></span><label for="lang-en" lang="en">English</label></div>
+      <!-- RELEASE -->
+      <a class="btn btn--primary btn--sm header-dl" href="https://github.com/SHINARI-DIC/SHINARI-2D/releases/tag/v1.28.6"><span data-lang="ja" lang="ja">ダウンロード</span><span data-lang="en" lang="en">Download</span></a>
+      <details class="menu">
+        <summary><span class="menu-icon" aria-hidden="true"></span><span data-lang="ja" lang="ja">メニュー</span><span data-lang="en" lang="en">Menu</span></summary>
+        <div class="menu-panel">
+          <ul>
+            <li><a href="shinari-2d.html">SHINARI-2D</a></li>
+            <li><a href="shinari-3d.html">SHINARI-3D</a></li>
+            <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D">GitHub <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<!-- RELEASE -->
+<noscript><p class="noscript-note" lang="en">English: see the <a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/README.md">user guide on GitHub <span aria-hidden="true">↗</span></a></p></noscript>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow" lang="en">Digital image correlation software</p>
+      <h1 class="display" id="hero-title" lang="en">SHINARI</h1>
+      <p class="formal-name" lang="en">Software Harnessing Images for Numerical Analysis and Result Interpretation</p>
+      <p class="lead" data-lang="ja" lang="ja">画像の模様を比べて変位とひずみを求める、デジタル画像相関法（DIC）の研究用ソフトウェアです。2 次元用の SHINARI-2D を公開しています。3 次元用の SHINARI-3D は開発中です。</p>
+      <p class="lead" data-lang="en" lang="en">Research software for digital image correlation (DIC), which compares image patterns to estimate displacement and strain. SHINARI-2D, for two-dimensional analysis, is available now. SHINARI-3D, for three-dimensional analysis, is in development.</p>
+      <!-- RELEASE -->
+      <ul class="release-strip">
+        <li><span class="ver-name">SHINARI-2D</span> <span class="ver">v1.28.6</span></li>
+        <li>2026-12-05</li>
+        <li><span data-lang="ja" lang="ja">Windows 10 / 11（64 bit）</span><span data-lang="en" lang="en">Windows 10 / 11 (64-bit)</span></li>
+        <li>MIT License</li>
+      </ul>
+      <div class="actions">
+        <!-- RELEASE -->
+        <a class="btn btn--primary" href="https://github.com/SHINARI-DIC/SHINARI-2D/releases/tag/v1.28.6"><span data-lang="ja" lang="ja">SHINARI-2D をダウンロード</span><span data-lang="en" lang="en">Download SHINARI-2D</span></a>
+        <a class="btn btn--secondary" href="shinari-2d.html"><span data-lang="ja" lang="ja">機能と使い方</span><span data-lang="en" lang="en">Features and workflow</span></a>
+      </div>
+      <a class="text-link" href="#film"><span data-lang="ja" lang="ja">動画で見る（57 秒）</span><span data-lang="en" lang="en">Watch a 57-second film</span></a>
+    </div>
+    <div class="hero-media">
+      <figure class="shot">
+        <div class="shot-frame">
+          <picture data-lang="ja" lang="ja">
+            <source media="(max-width: 719px)" srcset="assets/shots/ja/s01-narrow.webp" width="960" height="580">
+            <img src="assets/shots/ja/s01.webp" width="1920" height="1038" alt="SHINARI-2D の入力タブ。初回起動で開く同梱サンプルのヒートマップ（フィールド ε_zz 線形、最終フレーム）">
+          </picture>
+          <picture data-lang="en" lang="en">
+            <source media="(max-width: 719px)" srcset="assets/shots/en/s01-narrow.webp" width="960" height="580">
+            <img src="assets/shots/en/s01.webp" width="1920" height="1038" alt="SHINARI-2D Input tab showing the bundled sample as a heatmap (Field: ε_zz (linear), last frame)">
+          </picture>
+        </div>
+        <!-- RELEASE -->
+        <figcaption><span data-lang="ja" lang="ja">SHINARI-2D 1.28.6 の画面。初回起動で開く同梱サンプルです。このサンプルの変位は数式で与えたもので、画像から測った値ではありません。</span><span data-lang="en" lang="en">SHINARI-2D 1.28.6 showing the bundled sample that opens on first launch. The sample's displacement was prescribed by a formula, not measured from the images.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--raised" aria-labelledby="products-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="products-title"><span data-lang="ja" lang="ja">2 つの製品</span><span data-lang="en" lang="en">Two applications</span></h2>
+    </div>
+    <div class="grid-2">
+      <article class="card product-card" aria-labelledby="card-2d">
+        <div class="card-head">
+          <h3 id="card-2d" lang="en">SHINARI-2D</h3>
+          <span class="badge badge--ok"><span data-lang="ja" lang="ja">公開済み</span><span data-lang="en" lang="en">Released</span></span>
+        </div>
+        <p data-lang="ja" lang="ja">2 次元 DIC の Windows 用アプリです。動画、連番画像、複数ページ TIFF を読み込み、画像処理、解析、結果の確認、図と数値の書き出しまでを画面上で行えます。</p>
+        <p data-lang="en" lang="en">A Windows application for two-dimensional DIC. It accepts videos, numbered images, and multi-page TIFF files, and lets you prepare images, run an analysis, inspect the results, and export figures and data through its graphical interface.</p>
+        <div class="actions">
+          <!-- RELEASE -->
+          <a class="btn btn--primary" href="https://github.com/SHINARI-DIC/SHINARI-2D/releases/tag/v1.28.6"><span data-lang="ja" lang="ja">ダウンロード</span><span data-lang="en" lang="en">Download</span></a>
+          <a class="btn btn--secondary" href="shinari-2d.html"><span data-lang="ja" lang="ja">詳しく見る</span><span data-lang="en" lang="en">Learn more</span></a>
+        </div>
+      </article>
+      <article class="card product-card" aria-labelledby="card-3d">
+        <div class="card-head">
+          <h3 id="card-3d" lang="en">SHINARI-3D</h3>
+          <span class="badge badge--dev"><span data-lang="ja" lang="ja">開発中・未公開</span><span data-lang="en" lang="en">In development — not released</span></span>
+        </div>
+        <p data-lang="ja" lang="ja">2 つの視点の 2D 解析結果から、表面の 3 次元の変位とひずみを再構成するアプリです。開発中で、配布はまだありません。公開日は決まっていません。</p>
+        <p data-lang="en" lang="en">An application that reconstructs three-dimensional surface displacement and strain from 2D analyses of two views. It is in development and is not yet distributed. No release date has been set.</p>
+        <div class="actions">
+          <a class="btn btn--secondary" href="shinari-3d.html"><span data-lang="ja" lang="ja">現状を見る</span><span data-lang="en" lang="en">See the current status</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="does-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="does-title"><span data-lang="ja" lang="ja">SHINARI-2D でできること</span><span data-lang="en" lang="en">What SHINARI-2D does</span></h2>
+    </div>
+    <div class="grid-4">
+      <article class="card">
+        <h3><span data-lang="ja" lang="ja">画面だけで操作</span><span data-lang="en" lang="en">A graphical workflow</span></h3>
+        <p data-lang="ja" lang="ja">画像処理から解析、確認、保存まで画面上で操作できます。プログラミングは要りません。</p>
+        <p data-lang="en" lang="en">Image processing, analysis, review, and saving are all done in the graphical interface. No programming is needed.</p>
+      </article>
+      <article class="card">
+        <h3><span data-lang="ja" lang="ja">長い画像列と一括解析</span><span data-lang="en" lang="en">Long sequences and batches</span></h3>
+        <p data-lang="ja" lang="ja">長い実験の画像列を扱えます。複数の画像列を同じ設定で順に解析できます。</p>
+        <p data-lang="en" lang="en">It supports long experimental image sequences and batch processing of multiple sequences.</p>
+      </article>
+      <article class="card">
+        <h3><span data-lang="ja" lang="ja">GPU は任意</span><span data-lang="en" lang="en">GPU optional</span></h3>
+        <p data-lang="ja" lang="ja">CPU だけで解析できます。対応する NVIDIA 製 GPU があれば、セットアップが動作を確かめたうえで GPU も使えます。</p>
+        <p data-lang="en" lang="en">Analyses run on the CPU. With a supported NVIDIA GPU, setup checks it on your PC and GPU processing becomes available.</p>
+      </article>
+      <article class="card">
+        <h3><span data-lang="ja" lang="ja">公開ベンチマーク</span><span data-lang="en" lang="en">Public benchmark</span></h3>
+        <!-- RELEASE -->
+        <p data-lang="ja" lang="ja">iDICs の 2D DIC Challenge 1.0・2.0 の公式画像を 1.28.6 で解析した設定、結果、欠測、限界を公開しています。</p>
+        <!-- RELEASE -->
+        <p data-lang="en" lang="en">Settings, results, missing measurements, and limits are published for official iDICs 2D DIC Challenge 1.0 and 2.0 images analyzed with version 1.28.6.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--raised" id="film" aria-labelledby="film-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="film-title"><span data-lang="ja" lang="ja">最初の解析を動画で</span><span data-lang="en" lang="en">See a first analysis</span></h2>
+    </div>
+    <div class="film-feature">
+      <div class="film-frame" data-film="first-analysis">
+        <video data-lang="ja" lang="ja" controls preload="none" playsinline muted poster="assets/films/first-analysis.ja.webp" width="1920" height="1080" aria-labelledby="film-title"><source src="assets/films/first-analysis.ja.mp4" type="video/mp4"></video>
+        <video data-lang="en" lang="en" controls preload="none" playsinline muted poster="assets/films/first-analysis.en.webp" width="1920" height="1080" aria-labelledby="film-title"><source src="assets/films/first-analysis.en.mp4" type="video/mp4"></video>
+      </div>
+      <div class="film-text">
+        <p data-lang="ja" lang="ja">画像を開き、領域と条件を決め、解析して結果を確かめるまでの流れです（57 秒、音声なし、字幕つき）。同梱の合成スペックル画像を使っています。</p>
+        <p data-lang="en" lang="en">From opening images to setting the region and conditions, running the analysis, and checking the results (57 s, silent, captioned). The film uses the bundled synthetic speckle images.</p>
+        <a class="text-link" href="shinari-2d.html#films"><span data-lang="ja" lang="ja">ほかの 2 本を見る</span><span data-lang="en" lang="en">See the other two films</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="evidence-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="evidence-title"><span data-lang="ja" lang="ja">測定の根拠と限界</span><span data-lang="en" lang="en">Evidence and limits</span></h2>
+    </div>
+    <!-- RELEASE -->
+    <p data-lang="ja" lang="ja">公開ベンチマーク報告は、国際デジタル画像相関学会（iDICs）の公式画像を SHINARI-2D 1.28.6 で解析したときの設定、結果、欠測、限界を記録しています。この報告は、新しい画像での精度を予測するものではなく、iDICs による認証でもありません。精度は画像、光学系、変形、設定によって変わります。</p>
+    <!-- RELEASE -->
+    <p data-lang="en" lang="en">The public benchmark report gives the settings, results, missing measurements, and limits for official images from the International Digital Image Correlation Society (iDICs) analyzed with SHINARI-2D 1.28.6. The report does not predict accuracy on new images and is not iDICs certification. Accuracy depends on the images, optics, deformation, and settings.</p>
+    <div class="actions">
+      <a class="btn btn--secondary" href="shinari-2d.html#benchmark"><span data-lang="ja" lang="ja">ベンチマークの要約を見る</span><span data-lang="en" lang="en">Read the benchmark summary</span></a>
+      <!-- RELEASE -->
+      <a class="text-link" href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/Validation_Test_Dataset/idics_official_validation_v1/public_results/README.md"><span data-lang="ja" lang="ja">報告の全文（英語）</span><span data-lang="en" lang="en">Full report</span>&nbsp;<span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--raised" aria-labelledby="cite-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="cite-title"><span data-lang="ja" lang="ja">引用とライセンス</span><span data-lang="en" lang="en">Citation and license</span></h2>
+    </div>
+    <p data-lang="ja" lang="ja">研究で使った場合は、使った版を引用してください。本体は MIT ライセンスです。</p>
+    <p data-lang="en" lang="en">If you use SHINARI-2D in research, please cite the exact release you used. The software is under the MIT License.</p>
+    <!-- RELEASE -->
+    <div class="code-box code-box--wrap" data-copy lang="en"><pre><code>Ito, S., Nishi, T., &amp; Yamaguchi, T. (2026). SHINARI-2D: Software Harnessing Images for Numerical Analysis and Result Interpretation (Version 1.28.6) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24852135</code></pre></div>
+    <a class="text-link" href="shinari-2d.html#cite"><span data-lang="ja" lang="ja">BibTeX と DOI の使い分け</span><span data-lang="en" lang="en">BibTeX and which DOI to use</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p class="footer-brand" lang="en">SHINARI</p>
+        <p lang="en">Software Harnessing Images for Numerical Analysis and Result Interpretation</p>
+        <p class="footer-credit"><span data-lang="ja" lang="ja">開発: Shin Ito、Toshiaki Nishi、Takeshi Yamaguchi</span><span data-lang="en" lang="en">Developed by Shin Ito, Toshiaki Nishi, and Takeshi Yamaguchi</span><span class="affiliation" data-pending="affiliation"><span data-lang="ja" lang="ja">（東北大学大学院工学研究科）</span><span data-lang="en" lang="en"> (Graduate School of Engineering, Tohoku University)</span></span></p>
+      </div>
+      <nav class="footer-col" aria-labelledby="ft-products">
+        <h2 class="footer-title" id="ft-products"><span data-lang="ja" lang="ja">製品</span><span data-lang="en" lang="en">Products</span></h2>
+        <ul>
+          <li><a href="shinari-2d.html">SHINARI-2D</a></li>
+          <li><a href="shinari-3d.html">SHINARI-3D</a><span class="badge badge--dev"><span data-lang="ja" lang="ja">開発中</span><span data-lang="en" lang="en">In development</span></span></li>
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/releases">Releases&nbsp;<span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="ft-docs">
+        <h2 class="footer-title" id="ft-docs"><span data-lang="ja" lang="ja">資料</span><span data-lang="en" lang="en">Resources</span></h2>
+        <ul>
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D"><span data-lang="ja" lang="ja">GitHub リポジトリ</span><span data-lang="en" lang="en">GitHub repository</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/README.md"><span data-lang="ja" lang="ja">利用ガイド（英語）</span><span data-lang="en" lang="en">User guide (English)</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/GETTING_STARTED_JA.md"><span data-lang="ja" lang="ja">導入ガイド（日本語）</span><span data-lang="en" lang="en">Getting-started guide (Japanese)</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/Validation_Test_Dataset/idics_official_validation_v1/public_results/README.md"><span data-lang="ja" lang="ja">公開ベンチマーク報告</span><span data-lang="en" lang="en">Public benchmark report</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.24852134"><span data-lang="ja" lang="ja">Zenodo（DOI）</span><span data-lang="en" lang="en">Zenodo (DOI)</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/issues">Issues&nbsp;<span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-bottom" lang="en">© 2026 Shin Ito, Toshiaki Nishi, and Takeshi Yamaguchi. MIT License.</p>
+  </div>
+</footer>
+</body>
+</html>

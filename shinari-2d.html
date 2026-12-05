@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHINARI-2D — 2D digital image correlation for Windows</title>
+<meta name="description" content="SHINARI-2D is an open-source Windows application for two-dimensional digital image correlation: image processing, analysis, review, and export in one graphical interface.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0F16">
+<meta property="og:title" content="SHINARI-2D — 2D digital image correlation for Windows">
+<meta property="og:description" content="SHINARI-2D is an open-source Windows application for two-dimensional digital image correlation: image processing, analysis, review, and export in one graphical interface.">
+<meta property="og:type" content="website">
+<!-- DEPLOY: og:url / og:image / canonical -->
+<meta property="og:url" content="https://shinari-dic.github.io/shinari-2d.html">
+<meta property="og:image" content="https://shinari-dic.github.io/assets/brand/og-shinari-2d.png">
+<link rel="canonical" href="https://shinari-dic.github.io/shinari-2d.html">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<!-- RELEASE -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SHINARI-2D",
+  "softwareVersion": "1.28.6",
+  "datePublished": "2026-12-05",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "ScientificApplication",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": [
+    {"@type": "Person", "name": "Shin Ito"},
+    {"@type": "Person", "name": "Toshiaki Nishi"},
+    {"@type": "Person", "name": "Takeshi Yamaguchi"}
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.24852135",
+  "codeRepository": "https://github.com/SHINARI-DIC/SHINARI-2D",
+  "offers": {"@type": "Offer", "price": "0"}
+}
+</script>
+</head>
+<body class="has-toc">
+<input class="lang-radio" type="radio" name="lang" id="lang-ja" value="ja" checked>
+<input class="lang-radio" type="radio" name="lang" id="lang-en" value="en">
+<script src="assets/site.js"></script>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">SHINARI</a>
+    <nav class="nav-main" aria-label="SHINARI">
+      <a href="shinari-2d.html" aria-current="page">SHINARI-2D</a>
+      <a href="shinari-3d.html">SHINARI-3D</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-link" href="https://github.com/SHINARI-DIC/SHINARI-2D">GitHub <span aria-hidden="true">↗</span></a>
+      <div class="lang-switch"><label for="lang-ja" lang="ja">日本語</label><span class="sep" aria-hidden="true"></span><label for="lang-en" lang="en">English</label></div>
+      <!-- RELEASE -->
+      <a class="btn btn--primary btn--sm header-dl" href="https://github.com/SHINARI-DIC/SHINARI-2D/releases/tag/v1.28.6"><span data-lang="ja" lang="ja">ダウンロード</span><span data-lang="en" lang="en">Download</span></a>
+      <details class="menu">
+        <summary><span class="menu-icon" aria-hidden="true"></span><span data-lang="ja" lang="ja">メニュー</span><span data-lang="en" lang="en">Menu</span></summary>
+        <div class="menu-panel">
+          <ul>
+            <li><a href="shinari-2d.html" aria-current="page">SHINARI-2D</a></li>
+            <li><a href="shinari-3d.html">SHINARI-3D</a></li>
+            <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D">GitHub <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<!-- RELEASE -->
+<noscript><p class="noscript-note" lang="en">English: see the <a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/README.md">user guide on GitHub <span aria-hidden="true">↗</span></a></p></noscript>
+<nav class="toc" aria-label="ページ内の目次 / On this page">
+  <div class="container">
+    <ul>
+      <li><a href="#download"><span data-lang="ja" lang="ja">ダウンロード</span><span data-lang="en" lang="en">Download</span></a></li>
+      <li><a href="#films"><span data-lang="ja" lang="ja">動画</span><span data-lang="en" lang="en">Films</span></a></li>
+      <li><a href="#workflow"><span data-lang="ja" lang="ja">使い方</span><span data-lang="en" lang="en">Workflow</span></a></li>
+      <li><a href="#features"><span data-lang="ja" lang="ja">機能</span><span data-lang="en" lang="en">Features</span></a></li>
+      <li><a href="#benchmark"><span data-lang="ja" lang="ja">ベンチマーク</span><span data-lang="en" lang="en">Benchmark</span></a></li>
+      <li><a href="#cautions"><span data-lang="ja" lang="ja">注意</span><span data-lang="en" lang="en">Cautions</span></a></li>
+      <li><a href="#docs"><span data-lang="ja" lang="ja">文書</span><span data-lang="en" lang="en">Docs</span></a></li>
+      <li><a href="#cite"><span data-lang="ja" lang="ja">引用</span><span data-lang="en" lang="en">Citation</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <div class="product-title">
+        <img src="assets/brand/shinari-2d-logo-official.png" width="192" height="192" alt="">
+        <div>
+          <h1 class="display" id="hero-title" lang="en">SHINARI-2D</h1>
+          <span class="badge badge--ok"><span data-lang="ja" lang="ja">公開済み</span><span data-lang="en" lang="en">Released</span></span>
+        </div>
+      </div>
+      <p class="tagline" data-lang="ja" lang="ja">実験画像から、面内の変位とひずみを測り、確かめる。</p>
+      <p class="tagline" data-lang="en" lang="en">Measure and review in-plane displacement and strain from experimental images.</p>
+      <p data-lang="ja" lang="ja">SHINARI-2D は、2 次元のデジタル画像相関法（DIC）のためのオープンソースの Windows 用アプリです。変形の前後の画像の模様を比べて、動きとひずみを求めます。動画、連番画像、複数ページ TIFF を読み込めます。</p>
+      <p data-lang="en" lang="en">SHINARI-2D is an open-source Windows application for two-dimensional digital image correlation (DIC). It compares image patterns before and after deformation to estimate motion and strain, and it accepts videos, numbered images, and multi-page TIFF files.</p>
+      <!-- RELEASE -->
+      <ul class="release-strip">
+        <li><span class="ver">v1.28.6</span></li>
+        <li>2026-12-05</li>
+        <li><span data-lang="ja" lang="ja">Windows 10 / 11（64 bit）</span><span data-lang="en" lang="en">Windows 10 / 11 (64-bit)</span></li>
+        <li>MIT License</li>
+      </ul>
+      <div class="actions">
+        <!-- RELEASE -->
+        <a class="btn btn--primary" href="#download"><span data-lang="ja" lang="ja">v1.28.6 をダウンロード</span><span data-lang="en" lang="en">Download v1.28.6</span></a>
+        <a class="btn btn--secondary" href="https://github.com/SHINARI-DIC/SHINARI-2D">GitHub</a>
+      </div>
+      <a class="text-link" href="https://doi.org/10.5281/zenodo.24852134" lang="en">DOI 10.5281/zenodo.24852134&nbsp;<span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-media">
+      <figure class="shot">
+        <div class="shot-frame">
+          <picture data-lang="ja" lang="ja">
+            <source media="(max-width: 719px)" srcset="assets/shots/ja/s02-narrow.webp" width="960" height="580">
+            <img src="assets/shots/ja/s02.webp" width="1920" height="1038" alt="SHINARI-2D の入力タブ。同梱サンプルのヒートマップ（フィールド Exx、最終フレーム）">
+          </picture>
+          <picture data-lang="en" lang="en">
+            <source media="(max-width: 719px)" srcset="assets/shots/en/s02-narrow.webp" width="960" height="580">
+            <img src="assets/shots/en/s02.webp" width="1920" height="1038" alt="SHINARI-2D Input tab showing the bundled sample as a heatmap (Field: Exx, last frame)">
+          </picture>
+        </div>
+        <!-- RELEASE -->
+        <figcaption><span data-lang="ja" lang="ja">SHINARI-2D 1.28.6 の画面。初回起動で開く同梱サンプルです。このサンプルの変位は数式で与えたもので、画像から測った値ではありません。</span><span data-lang="en" lang="en">SHINARI-2D 1.28.6 showing the bundled sample that opens on first launch. The sample's displacement was prescribed by a formula, not measured from the images.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--raised" id="download" aria-labelledby="download-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="download-title"><span data-lang="ja" lang="ja">ダウンロードと導入</span><span data-lang="en" lang="en">Download and install</span></h2>
+    </div>
+    <div class="install-grid">
+      <div class="install-steps">
+        <ol class="steps">
+          <li><div>
+            <p data-lang="ja" lang="ja">Releases から Portable ZIP を入手し、ZIP 全体を書き込みできるフォルダへ展開します。ZIP を開いた画面の中からは実行できません。</p>
+            <p data-lang="en" lang="en">Get the Portable ZIP from Releases and extract the whole ZIP into a writable folder. It cannot run from inside the ZIP.</p>
+          </div></li>
+          <li><div>
+            <p data-lang="ja" lang="ja">展開したフォルダの <code>setup.bat</code> をダブルクリックし、終わるまで待ちます。初回はインターネット接続が必要です。64 ビット版の Python 3.14 が無い場合は、セットアップが導入を試みます。</p>
+            <p data-lang="en" lang="en">Double-click <code>setup.bat</code> in the extracted folder and wait until it finishes. First-time setup needs internet access. If 64-bit Python 3.14 is missing, setup tries to install it.</p>
+          </div></li>
+          <li><div>
+            <p data-lang="ja" lang="ja">SHINARI-2D のウィンドウが自動で開けば、導入は成功です。初回は同梱のサンプルが開きます。次回からは、デスクトップの「SHINARI-2D」ショートカットか、<code>SHINARI-2D</code> フォルダの <code>Start_SHINARI-2D.bat</code> から起動します。</p>
+            <p data-lang="en" lang="en">When the SHINARI-2D window opens automatically, setup has succeeded. The bundled sample opens on the first start. Later, start from the "SHINARI-2D" desktop shortcut or <code>Start_SHINARI-2D.bat</code> in the <code>SHINARI-2D</code> folder.</p>
+          </div></li>
+        </ol>
+        <div class="actions">
+          <!-- RELEASE -->
+          <a class="btn btn--primary" href="https://github.com/SHINARI-DIC/SHINARI-2D/releases/tag/v1.28.6"><span data-lang="ja" lang="ja">Release のページを開く</span><span data-lang="en" lang="en">Open the release page</span>&nbsp;<span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="link-list">
+          <!-- RELEASE -->
+          <li><a class="text-link" href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/GETTING_STARTED_JA.md" lang="ja">導入ガイド（日本語）&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a class="text-link" href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/README.md" lang="en">User guide (English)&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a class="text-link" href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/INSTALL.txt" lang="en">INSTALL.txt&nbsp;<span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <aside class="install-file card file-card" aria-labelledby="file-title">
+        <h3 id="file-title"><span data-lang="ja" lang="ja">この版のファイル</span><span data-lang="en" lang="en">Release file</span></h3>
+        <div class="table-wrap" role="region" aria-labelledby="file-title" tabindex="0">
+          <table class="file-table">
+            <tbody>
+              <!-- RELEASE -->
+              <tr><th scope="row"><span data-lang="ja" lang="ja">ファイル</span><span data-lang="en" lang="en">File</span></th><td><code>SHINARI-2D-v1.28.6-Windows-Portable.zip</code></td></tr>
+              <!-- RELEASE -->
+              <tr><th scope="row"><span data-lang="ja" lang="ja">大きさ</span><span data-lang="en" lang="en">Size</span></th><td><span data-lang="ja" lang="ja">18,105,044 バイト（約 17.3 MiB）</span><span data-lang="en" lang="en">18,105,044 bytes (about 17.3 MiB)</span></td></tr>
+              <!-- RELEASE -->
+              <tr><th scope="row">SHA-256</th><td><div class="code-box code-box--hash" data-copy><pre><code>a06ae637b300feb102e86078461947baa15ec2011ba4d83c19d371d8bbe6dd43</code></pre></div></td></tr>
+              <!-- RELEASE -->
+              <tr><th scope="row"><span data-lang="ja" lang="ja">公開日</span><span data-lang="en" lang="en">Released</span></th><td>2026-12-05</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="file-note">
+          <p data-lang="ja" lang="ja">Release には、ZIP のハッシュのファイル（<code>.zip.sha256</code>）と、この版の確認記録（<code>QUALIFICATION.md</code> と証拠の ZIP）も付いています。リポジトリの［Code］→［Download ZIP］で取れるソース ZIP は、公開した版と内容が違う場合があります。</p>
+          <p data-lang="en" lang="en">The release also carries the ZIP's hash file (<code>.zip.sha256</code>) and this version's qualification record (<code>QUALIFICATION.md</code> and an evidence ZIP). A source ZIP from <strong>Code → Download ZIP</strong> may differ from the released version.</p>
+        </div>
+      </aside>
+    </div>
+
+    <h3 class="sub-head" id="req-title"><span data-lang="ja" lang="ja">必要な環境</span><span data-lang="en" lang="en">Requirements</span></h3>
+    <div class="table-wrap" role="region" aria-labelledby="req-title" tabindex="0">
+      <table class="req-table">
+        <tbody>
+          <tr><th scope="row">OS</th><td><span data-lang="ja" lang="ja">64 ビット版 Windows 10 バージョン 1809 以降、または Windows 11</span><span data-lang="en" lang="en">64-bit Windows 10 version 1809 or later, or Windows 11</span></td></tr>
+          <tr><th scope="row">Python</th><td><span data-lang="ja" lang="ja">通常版の 64 ビット（x64）Python 3.14。無ければセットアップが winget で導入を試みます。32 ビット版、ARM 版、free-threaded 版は使えません</span><span data-lang="en" lang="en">Standard x64 CPython 3.14; setup tries to install it with winget if it is missing. Native ARM, 32-bit, and free-threaded builds are unsupported</span></td></tr>
+          <tr><th scope="row"><span data-lang="ja" lang="ja">初回セットアップ</span><span data-lang="en" lang="en">First-time setup</span></th><td><span data-lang="ja" lang="ja">インターネット接続と、展開先・<code>%LOCALAPPDATA%</code>・一時フォルダへの書き込み権限</span><span data-lang="en" lang="en">Internet access, and write permission for the extracted folder, <code>%LOCALAPPDATA%</code>, and the temporary folder</span></td></tr>
+          <tr><th scope="row">GPU</th><td><span data-lang="ja" lang="ja">必須ではありません。使う場合は、Turing 世代以降（演算能力 7.5 以上）の NVIDIA 製 GPU と、580 以降の NVIDIA ドライバー</span><span data-lang="en" lang="en">Optional. GPU processing requires an NVIDIA GPU of the Turing generation or later (compute capability 7.5 or higher) and NVIDIA driver 580 or later</span></td></tr>
+          <tr><th scope="row">CPU</th><td><span data-lang="ja" lang="ja">一部の古い CPU や仮想マシンでは、数値計算に必要な命令がなく起動できません</span><span data-lang="en" lang="en">Some older CPUs and virtual machines lack instructions required by the numerical libraries</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="disclosures">
+      <details class="disclosure">
+        <summary><span data-lang="ja" lang="ja">GPU のセットアップについて</span><span data-lang="en" lang="en">About GPU setup</span></summary>
+        <div>
+          <p data-lang="ja" lang="ja">NVIDIA 製の GPU を検出した PC では、セットアップが GPU 用の環境も準備し、参照画像 1 枚と、画素の端数を含む既知の変位を与えた画像 2 枚を解析して、変位を正しく測定できるか確かめます。GPU の確認に失敗しても CPU 解析は使えます。［計算装置:］が［自動］のとき、条件を満たさない解析は CPU を使います。［GPU必須］のときは理由を表示して解析を開始しません。GPU で実行できる解析の条件は、導入ガイドと内蔵の詳細マニュアル「計算装置」にあります。</p>
+          <p data-lang="en" lang="en">On a PC where setup detects an NVIDIA GPU, setup also prepares the GPU environment and checks that the GPU measures known displacements, including fractions of a pixel, in three images (a reference and two shifted images). CPU analysis remains available if the GPU check fails. With <strong>Compute device:</strong> set to <strong>Auto</strong>, an analysis that does not meet the GPU conditions uses the CPU; with <strong>GPU required</strong>, SHINARI-2D reports the reason and the analysis does not start. The user guide and the <strong>Compute device</strong> section of the built-in detailed manual list the conditions.</p>
+        </div>
+      </details>
+      <details class="disclosure">
+        <summary><span data-lang="ja" lang="ja">更新と削除</span><span data-lang="en" lang="en">Updating and removing</span></summary>
+        <div>
+          <p data-lang="ja" lang="ja">更新するときは、起動中のアプリをすべて閉じ、新しい ZIP を別のフォルダへ展開して <code>setup.bat</code> を実行します。古いフォルダを削除する前に、<code>User_Analysis_Output</code> の中身を新しいフォルダへ移してください。手順の全文は導入ガイドにあります。</p>
+          <p data-lang="en" lang="en">To update, close every running SHINARI-2D window, extract the new ZIP into a different folder, and run <code>setup.bat</code> there. Before deleting the old folder, move the contents of its <code>User_Analysis_Output</code> to the new folder. The user guide gives the full steps.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="films" aria-labelledby="films-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="films-title"><span data-lang="ja" lang="ja">動画で見る</span><span data-lang="en" lang="en">Films</span></h2>
+      <!-- RELEASE -->
+      <p data-lang="ja" lang="ja">3 本、合計 2 分 10 秒です。音声はなく、字幕で説明します。画面は 1.28.6 のものを写真から編集で構成しており、待ち時間は省いています。計算の速さを示すものではありません。</p>
+      <!-- RELEASE -->
+      <p data-lang="en" lang="en">Three films, 2 min 10 s in total. They are silent and captioned. Each film is edited from still captures of version 1.28.6, with waiting time removed; the films do not show calculation speed.</p>
+    </div>
+    <div class="film-grid">
+      <article class="film-card" aria-labelledby="f1-title">
+        <div class="film-frame" data-film="first-analysis">
+          <video data-lang="ja" lang="ja" controls preload="none" playsinline muted poster="assets/films/first-analysis.ja.webp" width="1920" height="1080" aria-labelledby="f1-title"><source src="assets/films/first-analysis.ja.mp4" type="video/mp4"></video>
+          <video data-lang="en" lang="en" controls preload="none" playsinline muted poster="assets/films/first-analysis.en.webp" width="1920" height="1080" aria-labelledby="f1-title"><source src="assets/films/first-analysis.en.mp4" type="video/mp4"></video>
+        </div>
+        <h3 id="f1-title"><span data-lang="ja" lang="ja">最初の解析</span><span data-lang="en" lang="en">A first analysis</span></h3>
+        <p class="duration"><span data-lang="ja" lang="ja">57 秒</span><span data-lang="en" lang="en">57 s</span></p>
+        <p data-lang="ja" lang="ja">画像を開き、領域と条件を決め、解析して、追跡と結果を確かめます。</p>
+        <p data-lang="en" lang="en">Open images, set the region and conditions, run the analysis, and check the tracking and results.</p>
+        <details class="scene-list">
+          <summary><span data-lang="ja" lang="ja">場面の一覧</span><span data-lang="en" lang="en">Scene list</span></summary>
+          <ol data-lang="ja" lang="ja">
+            <li>初回起動では同梱サンプルが開きます</li>
+            <li>［動画・TIFFを開く］で画像を読み込む</li>
+            <li>ここでは同梱の合成スペックル画像を使用</li>
+            <li>［開始:］の画像が変位0の参照画像になる</li>
+            <li>［ROI 有効化］をONにして［矩形選択］</li>
+            <li>画像の上をドラッグして試料を囲む</li>
+            <li>サブセット：模様を照合する小領域の1辺</li>
+            <li>グリッド間隔：測定点の間隔</li>
+            <li>探索範囲：サブセットを探す距離</li>
+            <li>［実行］タブで［解析開始］を押す</li>
+            <li>解析中（待ち時間は編集で省略）</li>
+            <li>［表示:］でサブセット中心（追跡位置）を選ぶ</li>
+            <li>十字が模様に付いて動くかを確かめる</li>
+            <li>相関値が高くても変位が正しいとは限らない</li>
+            <li>［ヒートマップ］で変位とひずみを見る</li>
+            <li>［フィールド:］でU・V・Exxなどを選ぶ</li>
+          </ol>
+          <ol data-lang="en" lang="en">
+            <li>The bundled sample opens on first launch.</li>
+            <li>Press Open video / TIFF to load your images.</li>
+            <li>Here: the bundled synthetic speckle images.</li>
+            <li>The Start: image becomes the reference image.</li>
+            <li>Turn on Enable ROI, then press Pick rectangle.</li>
+            <li>Drag over the image to enclose the specimen.</li>
+            <li>Subset: side of the square region to match.</li>
+            <li>Step size: spacing of the measurement points.</li>
+            <li>Search range: distance searched for a subset.</li>
+            <li>On the Run tab, press Start analysis.</li>
+            <li>Analyzing (the wait is cut in this film).</li>
+            <li>Set Display: to Subset center (tracked position).</li>
+            <li>Check that the crosses follow the pattern.</li>
+            <li>High correlation does not prove the displacement.</li>
+            <li>Heatmap shows displacement and strain.</li>
+            <li>Choose U, V, Exx, and others in Field:.</li>
+          </ol>
+        </details>
+      </article>
+      <article class="film-card" aria-labelledby="f2-title">
+        <div class="film-frame" data-film="inspect-export">
+          <video data-lang="ja" lang="ja" controls preload="none" playsinline muted poster="assets/films/inspect-export.ja.webp" width="1920" height="1080" aria-labelledby="f2-title"><source src="assets/films/inspect-export.ja.mp4" type="video/mp4"></video>
+          <video data-lang="en" lang="en" controls preload="none" playsinline muted poster="assets/films/inspect-export.en.webp" width="1920" height="1080" aria-labelledby="f2-title"><source src="assets/films/inspect-export.en.mp4" type="video/mp4"></video>
+        </div>
+        <h3 id="f2-title"><span data-lang="ja" lang="ja">結果を調べて書き出す</span><span data-lang="en" lang="en">Inspect and export results</span></h3>
+        <p class="duration"><span data-lang="ja" lang="ja">42 秒</span><span data-lang="en" lang="en">42 s</span></p>
+        <p data-lang="ja" lang="ja">色の範囲、拡大、点の値、時系列グラフ、PNG・CSV・プロジェクトの保存。</p>
+        <p data-lang="en" lang="en">Color range, zoom, point values, the time-series graph, and saving PNG, CSV, and project files.</p>
+        <details class="scene-list">
+          <summary><span data-lang="ja" lang="ja">場面の一覧</span><span data-lang="en" lang="en">Scene list</span></summary>
+          <ol data-lang="ja" lang="ja">
+            <li>スライダーや再生で時間変化を見る</li>
+            <li>色の範囲は［最小:］［最大:］で変える</li>
+            <li>ホイールで拡大、ドラッグで移動</li>
+            <li>点に合わせると値がステータスバーに出る</li>
+            <li>測定点を右クリックで時系列グラフを開く</li>
+            <li>［成分:］で描く量を切り替える</li>
+            <li>Ctrl+右クリックで点を追加して重ねる</li>
+            <li>［PNG 出力（表示中）］でグラフを保存</li>
+            <li>数値は［サブセット別 CSV］で書き出す</li>
+            <li>設定と結果はプロジェクトに保存する</li>
+          </ol>
+          <ol data-lang="en" lang="en">
+            <li>Scrub or play to see the change over time.</li>
+            <li>Set the color range with Min: and Max:.</li>
+            <li>Wheel to zoom, drag to pan.</li>
+            <li>Hover a point: its values show in the status bar.</li>
+            <li>Right-click a point to open its time-series graph.</li>
+            <li>Switch the plotted quantity in Component:.</li>
+            <li>Ctrl+right-click adds another point to compare.</li>
+            <li>Export PNG (current) saves the graph.</li>
+            <li>Per-subset CSV exports the numbers.</li>
+            <li>Save settings and results as a .dicproj project.</li>
+          </ol>
+        </details>
+      </article>
+      <article class="film-card" aria-labelledby="f3-title">
+        <div class="film-frame" data-film="image-processing">
+          <video data-lang="ja" lang="ja" controls preload="none" playsinline muted poster="assets/films/image-processing.ja.webp" width="1920" height="1080" aria-labelledby="f3-title"><source src="assets/films/image-processing.ja.mp4" type="video/mp4"></video>
+          <video data-lang="en" lang="en" controls preload="none" playsinline muted poster="assets/films/image-processing.en.webp" width="1920" height="1080" aria-labelledby="f3-title"><source src="assets/films/image-processing.en.mp4" type="video/mp4"></video>
+        </div>
+        <h3 id="f3-title"><span data-lang="ja" lang="ja">解析前の画像処理</span><span data-lang="en" lang="en">Image processing before analysis</span></h3>
+        <p class="duration"><span data-lang="ja" lang="ja">31 秒</span><span data-lang="en" lang="en">31 s</span></p>
+        <p data-lang="ja" lang="ja">解析の前に画像を整える処理の足し方と、処理の前後の比べ方。</p>
+        <p data-lang="en" lang="en">How to add a processing step before analysis and compare images before and after it.</p>
+        <details class="scene-list">
+          <summary><span data-lang="ja" lang="ja">場面の一覧</span><span data-lang="en" lang="en">Scene list</span></summary>
+          <ol data-lang="ja" lang="ja">
+            <li>明るさにむらのある合成画像を使う</li>
+            <li>［追加:］で処理を選び［+］で加える</li>
+            <li>ここではガウシアンブラー減算を使う</li>
+            <li>σはスペックルより十分大きくする</li>
+            <li>画像処理画面で処理の前後を比べる</li>
+            <li>引いた緩やかな濃淡も表示できる</li>
+            <li>ONにすると解析の開始時に全画像を処理</li>
+            <li>処理は模様も変える。結果を前後で比べる</li>
+          </ol>
+          <ol data-lang="en" lang="en">
+            <li>A synthetic image with uneven brightness.</li>
+            <li>Choose a step in Add: and press +.</li>
+            <li>Here: Gaussian blur subtraction.</li>
+            <li>Set σ well above the speckle size.</li>
+            <li>Compare before and after in the processing window.</li>
+            <li>The removed slow shading can be shown too.</li>
+            <li>When on, every image is processed before analysis.</li>
+            <li>It also alters the pattern; compare the results.</li>
+          </ol>
+        </details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--raised" id="workflow" aria-labelledby="workflow-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="workflow-title"><span data-lang="ja" lang="ja">最初の解析の流れ</span><span data-lang="en" lang="en">A first analysis, step by step</span></h2>
+      <p data-lang="ja" lang="ja">内蔵の簡易マニュアルと同じ順序です。用意するものは、表面に模様がある試料を、変形の前と後で撮った 2 枚以上の画像です。</p>
+      <p data-lang="en" lang="en">The steps follow the built-in quick manual. You need at least two images of a specimen with a surface pattern, taken before and after deformation.</p>
+    </div>
+    <ol class="flow">
+      <li class="flow-step">
+        <div class="flow-text">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3><span data-lang="ja" lang="ja">データを開く</span><span data-lang="en" lang="en">Open data</span></h3>
+          <p data-lang="ja" lang="ja">［入力］タブの［動画・TIFFを開く］または［画像フォルダを開く］で読み込みます。動画は AVI、MP4、MOV、MKV を、画像は TIFF、PNG、JPEG、BMP を開けます。</p>
+          <p data-lang="en" lang="en">Load your data with <strong>Open video / TIFF</strong> or <strong>Open image folder</strong> on the <strong>Input</strong> tab. You can open AVI, MP4, MOV, and MKV videos and TIFF, PNG, JPEG, and BMP images.</p>
+        </div>
+        <div class="flow-media">
+          <figure class="shot">
+            <div class="shot-frame">
+              <picture data-lang="ja" lang="ja">
+                <source media="(max-width: 719px)" srcset="assets/shots/ja/s03-narrow.webp" width="816" height="890">
+                <img src="assets/shots/ja/s03.webp" width="1920" height="846" loading="lazy" alt="入力タブで同梱の合成スペックル画像 SHINARI-Logo-2D.tif を開いた直後の画面。11 フレームのうち 11 フレームを選択">
+              </picture>
+              <picture data-lang="en" lang="en">
+                <source media="(max-width: 719px)" srcset="assets/shots/en/s03-narrow.webp" width="816" height="890">
+                <img src="assets/shots/en/s03.webp" width="1920" height="846" loading="lazy" alt="Input tab just after opening the bundled synthetic speckle images SHINARI-Logo-2D.tif, with all 11 frames selected">
+              </picture>
+            </div>
+            <figcaption><span data-lang="ja" lang="ja">同梱の合成スペックル画像</span><span data-lang="en" lang="en">Bundled synthetic speckle images</span></figcaption>
+          </figure>
+        </div>
+      </li>
+      <li class="flow-step">
+        <div class="flow-text">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3><span data-lang="ja" lang="ja">範囲と領域を決める</span><span data-lang="en" lang="en">Choose the frame range and region</span></h3>
+          <p data-lang="ja" lang="ja">［開始:］の画像が、変位を 0 とする参照画像になります。試料だけを解析するときは、［ROI 有効化］を ON にして［矩形選択］を押し、画像の上をドラッグして囲みます。</p>
+          <p data-lang="en" lang="en">The <strong>Start:</strong> image becomes the reference image, which has zero displacement by definition. To analyze only the specimen, turn on <strong>Enable ROI</strong>, press <strong>Pick rectangle</strong>, and drag over the image to enclose it.</p>
+        </div>
+        <div class="flow-media">
+          <figure class="shot">
+            <div class="shot-frame">
+              <picture data-lang="ja" lang="ja">
+                <source media="(max-width: 719px)" srcset="assets/shots/ja/s04-narrow.webp" width="820" height="820">
+                <img src="assets/shots/ja/s04.webp" width="1920" height="934" loading="lazy" alt="ROI 有効化を ON にし、矩形選択で囲んだ解析領域の枠が画像の上に出ている画面">
+              </picture>
+              <picture data-lang="en" lang="en">
+                <source media="(max-width: 719px)" srcset="assets/shots/en/s04-narrow.webp" width="820" height="820">
+                <img src="assets/shots/en/s04.webp" width="1920" height="934" loading="lazy" alt="Enable ROI turned on, with the analysis region drawn with Pick rectangle shown on the image">
+              </picture>
+            </div>
+            <figcaption><span data-lang="ja" lang="ja">同梱の合成スペックル画像</span><span data-lang="en" lang="en">Bundled synthetic speckle images</span></figcaption>
+          </figure>
+        </div>
+      </li>
+      <li class="flow-step">
+        <div class="flow-text">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3><span data-lang="ja" lang="ja">解析の条件を確かめる</span><span data-lang="en" lang="en">Check the analysis settings</span></h3>
+          <p data-lang="ja" lang="ja">［解析設定］タブの［サブセット:］は模様を照合する正方形の小領域の 1 辺、［グリッド間隔:］は測定点の間隔、［探索範囲:］はサブセットを探す距離です。初期値は 21 px、10 px、30 px です。</p>
+          <p data-lang="en" lang="en">On the <strong>Analysis</strong> tab, <strong>Subset:</strong> is the side length of the square region used to match the pattern, <strong>Step size:</strong> is the spacing of the measurement points, and <strong>Search range:</strong> is the distance searched for a subset. The defaults are 21 px, 10 px, and 30 px.</p>
+        </div>
+        <div class="flow-media">
+          <figure class="shot">
+            <div class="shot-frame">
+              <picture data-lang="ja" lang="ja">
+                <source media="(max-width: 719px)" srcset="assets/shots/ja/s05-narrow.webp" width="752" height="476">
+                <img src="assets/shots/ja/s05.webp" width="1910" height="1220" loading="lazy" alt="SHINARI-2D の解析設定タブ。サブセット 21、グリッド間隔 10、探索範囲 30">
+              </picture>
+              <picture data-lang="en" lang="en">
+                <source media="(max-width: 719px)" srcset="assets/shots/en/s05-narrow.webp" width="752" height="476">
+                <img src="assets/shots/en/s05.webp" width="1910" height="1220" loading="lazy" alt="SHINARI-2D Analysis tab: Subset 21, Step size 10, Search range 30">
+              </picture>
+            </div>
+            <figcaption><span data-lang="ja" lang="ja">同梱の合成スペックル画像</span><span data-lang="en" lang="en">Bundled synthetic speckle images</span></figcaption>
+          </figure>
+        </div>
+      </li>
+      <li class="flow-step flow-step--multi">
+        <div class="flow-text">
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3><span data-lang="ja" lang="ja">解析して、追跡を確かめる</span><span data-lang="en" lang="en">Run and check the tracking</span></h3>
+          <p data-lang="ja" lang="ja">［実行］タブの［解析開始］を押します。終わったら［表示:］で［サブセット中心（追跡位置）］を選び、スライダーを動かして、十字が模様に付いて動くことを確かめます。相関値が高くても、変位が正しいとは限りません。そのあと［ヒートマップ］で変位とひずみを見ます。</p>
+          <p data-lang="en" lang="en">Press <strong>Start analysis</strong> on the <strong>Run</strong> tab. When it finishes, choose <strong>Subset center (tracked position)</strong> in <strong>Display:</strong> and move the slider to check that the crosses follow the pattern. A high correlation value does not prove that the displacement is correct. Then choose <strong>Heatmap</strong> to view displacement and strain.</p>
+        </div>
+        <div class="flow-media">
+          <figure class="shot">
+            <div class="shot-frame">
+              <picture data-lang="ja" lang="ja">
+                <source media="(max-width: 719px)" srcset="assets/shots/ja/s06-narrow.webp" width="520" height="520">
+                <img src="assets/shots/ja/s06.webp" width="1920" height="1161" loading="lazy" alt="解析後の画面。表示はサブセット中心（追跡位置）で、十字と相関の集計の行が見える">
+              </picture>
+              <picture data-lang="en" lang="en">
+                <source media="(max-width: 719px)" srcset="assets/shots/en/s06-narrow.webp" width="520" height="520">
+                <img src="assets/shots/en/s06.webp" width="1920" height="1161" loading="lazy" alt="After the analysis: Display set to Subset center (tracked position), with the crosses and the correlation summary line">
+              </picture>
+            </div>
+            <figcaption><span data-lang="ja" lang="ja">同梱の合成スペックル画像を解析した結果</span><span data-lang="en" lang="en">Result of analyzing the bundled synthetic speckle images</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <picture data-lang="ja" lang="ja">
+                <source media="(max-width: 719px)" srcset="assets/shots/ja/s07-narrow.webp" width="960" height="488">
+                <img src="assets/shots/ja/s07.webp" width="1920" height="1161" loading="lazy" alt="解析後のヒートマップ。フィールド Exx、最終フレーム、カラーバーつき">
+              </picture>
+              <picture data-lang="en" lang="en">
+                <source media="(max-width: 719px)" srcset="assets/shots/en/s07-narrow.webp" width="960" height="488">
+                <img src="assets/shots/en/s07.webp" width="1920" height="1161" loading="lazy" alt="Heatmap after the analysis: Field Exx, last frame, with the color bar">
+              </picture>
+            </div>
+            <figcaption><span data-lang="ja" lang="ja">同梱の合成スペックル画像を解析した結果</span><span data-lang="en" lang="en">Result of analyzing the bundled synthetic speckle images</span></figcaption>
+          </figure>
+        </div>
+      </li>
+      <li class="flow-step">
+        <div class="flow-text">
+          <span class="step-num" aria-hidden="true">5</span>
+          <h3><span data-lang="ja" lang="ja">書き出して保存する</span><span data-lang="en" lang="en">Export and save</span></h3>
+          <p data-lang="ja" lang="ja">数値は［サブセット別 CSV］で書き出します。［名前を付けて保存…］で、解析設定と結果をプロジェクト（<code>.dicproj</code>）に保存します。プロジェクトに入る画像は参照画像 1 枚だけなので、元の動画や画像も保管してください。</p>
+          <p data-lang="en" lang="en">Export the numbers with <strong>Per-subset CSV</strong>. <strong>Save as…</strong> stores the analysis settings and results in a project (<code>.dicproj</code>). The only image stored in the project is the reference image, so keep the original video or images.</p>
+        </div>
+        <div class="flow-media">
+          <figure class="shot">
+            <div class="shot-frame">
+              <picture data-lang="ja" lang="ja">
+                <source media="(max-width: 719px)" srcset="assets/shots/ja/s08-narrow.webp" width="960" height="620">
+                <img src="assets/shots/ja/s08.webp" width="1920" height="1222" loading="lazy" alt="測定点を右クリックして開いた時系列グラフの窓">
+              </picture>
+              <picture data-lang="en" lang="en">
+                <source media="(max-width: 719px)" srcset="assets/shots/en/s08-narrow.webp" width="960" height="620">
+                <img src="assets/shots/en/s08.webp" width="1920" height="1222" loading="lazy" alt="Time-series graph window opened by right-clicking a measurement point">
+              </picture>
+            </div>
+            <figcaption><span data-lang="ja" lang="ja">同梱の合成スペックル画像を解析した結果</span><span data-lang="en" lang="en">Result of analyzing the bundled synthetic speckle images</span></figcaption>
+          </figure>
+        </div>
+      </li>
+    </ol>
+    <div class="note">
+      <p data-lang="ja" lang="ja">最初は短いフレーム範囲と小さな解析領域で試し、変位の向きと単位、画像と結果の位置関係、欠けた測定点がないかを確かめてください。</p>
+      <p data-lang="en" lang="en">Start with a short frame range and a small region, and check the direction and unit of displacement, the alignment of results with the image, and whether any measurement points are missing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="features-title"><span data-lang="ja" lang="ja">機能</span><span data-lang="en" lang="en">Features</span></h2>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <h3><span data-lang="ja" lang="ja">入力</span><span data-lang="en" lang="en">Input</span></h3>
+        <p data-lang="ja" lang="ja">動画（AVI、MP4、MOV、MKV）、連番画像（TIFF、PNG、JPEG、BMP）、複数ページ TIFF を読み込めます。フレームの開始・終了・間隔と、解析する領域（ROI）を画面で決めます。</p>
+        <p data-lang="en" lang="en">Videos (AVI, MP4, MOV, MKV), numbered images (TIFF, PNG, JPEG, BMP), and multi-page TIFF files. You set the start, end, and step of the frame range and the region of interest (ROI) on screen.</p>
+      </article>
+      <article class="card">
+        <h3><span data-lang="ja" lang="ja">解析前の画像処理</span><span data-lang="en" lang="en">Image processing before analysis</span></h3>
+        <p data-lang="ja" lang="ja">解析の前に、画像の明るさやノイズを整える処理を順に掛けられます。背景画像で割る［I0 補正］、［光学濃度（OD）］、［ガウシアンブラー減算］、［局所コントラスト調整］などがあります。画像処理は真の模様も変えることがあるので、処理の前後で解析結果を比べてください。</p>
+        <p data-lang="en" lang="en">Before analysis, you can apply a sequence of steps that adjust image brightness and noise, including <strong>Flat-field correction (I/I0)</strong>, <strong>Optical density (OD)</strong>, <strong>Gaussian blur subtraction</strong>, and <strong>Local contrast</strong>. Image processing can also change the true pattern, so compare the analysis results with and without it.</p>
+      </article>
+      <article class="card">
+        <h3><span data-lang="ja" lang="ja">照合とサブピクセル</span><span data-lang="en" lang="en">Matching and subpixel registration</span></h3>
+        <p data-lang="ja" lang="ja">サブセットごとに模様を照合し、放物線補間、ガウス補間、または IC-GN で 1 画素より細かい変位を求めます。IC-GN の形状関数は一次（初期値）と二次を選べます。</p>
+        <p data-lang="en" lang="en">Each subset is matched to the pattern, and subpixel displacement is estimated with parabolic, Gaussian, or IC-GN registration. The IC-GN shape function can be first order (the default) or second order.</p>
+      </article>
+      <article class="card">
+        <h3><span data-lang="ja" lang="ja">ひずみ</span><span data-lang="en" lang="en">Strain</span></h3>
+        <p data-lang="ja" lang="ja">変位からひずみを計算します。測度は［工学ひずみ］（初期値）、［Green-Lagrange］、［真ひずみ］から選べます。表示できる量は Exx、Eyy、Exy、ε1、ε2、θ_p、相関、U、V です。研究モードで［工学ひずみ］を選び、［非圧縮仮定モード］を ON にすると、奥行き方向ひずみなどが加わります。</p>
+        <p data-lang="en" lang="en">Strain is calculated from displacement. The measure can be <strong>Small strain</strong> (the default), <strong>Green-Lagrange</strong>, or <strong>True</strong>. The fields you can display are Exx, Eyy, Exy, ε1, ε2, θ_p, correlation, U, and V. In Lab Mode, selecting <strong>Small strain</strong> and turning on <strong>Incompressibility mode</strong> adds fields such as the out-of-plane strain.</p>
+      </article>
+      <article class="card">
+        <h3><span data-lang="ja" lang="ja">結果の表示</span><span data-lang="en" lang="en">Result display</span></h3>
+        <p data-lang="ja" lang="ja">ヒートマップ、サブセット中心（追跡位置）、変位ベクトルを切り替えて表示し、再生できます。測定点を右クリックすると、その点の時系列グラフが開きます。</p>
+        <p data-lang="en" lang="en">Switch between heatmap, subset centers (tracked positions), and displacement vectors, and play the sequence. Right-click a measurement point to open its time-series graph.</p>
+      </article>
+      <article class="card">
+        <h3><span data-lang="ja" lang="ja">外れ値の補正と時系列フィルタ</span><span data-lang="en" lang="en">Outlier correction and time-series filters</span></h3>
+        <p data-lang="ja" lang="ja">［外れ値のみ置換］は、周囲に十分な測定値がある外れ値を推定値で置き換えます。置き換えた値は画像から測り直した値ではなく、補正前の結果はそのまま残ります。時系列フィルタは、測定点ごとの値の時系列に、ハンペル、メディアン、移動平均、ローパスを掛けます。どのフィルタも短時間の本当の変化まで弱めることがあるので、適用の前後を比べて使います。</p>
+        <p data-lang="en" lang="en"><strong>Replace outliers only</strong> fills flagged points from neighboring displacements when enough are available; a filled value is an estimate, not a new image measurement, and raw results stay unchanged. Time-series filters (Hampel, median, moving average, low-pass) act on each point's history. Every filter can also weaken real short-lived changes, so compare results before and after applying one.</p>
+      </article>
+      <article class="card">
+        <h3><span data-lang="ja" lang="ja">書き出しと保存</span><span data-lang="en" lang="en">Export and projects</span></h3>
+        <p data-lang="ja" lang="ja">数値は CSV、表示は動画と静止画に書き出せます。プロジェクト（<code>.dicproj</code>）には解析設定と補正前の結果が残り、あとで開き直せます。元画像が手元になくても、［結果のみ表示］で保存した結果を表示・再生できます。</p>
+        <p data-lang="en" lang="en">Export numbers as CSV and the display as video or still images. A project (<code>.dicproj</code>) retains the analysis settings and raw results so you can reopen them later. If the source images are not available, <strong>Show results only</strong> shows and plays the saved results.</p>
+      </article>
+      <article class="card">
+        <h3><span data-lang="ja" lang="ja">一括解析</span><span data-lang="en" lang="en">Batch analysis</span></h3>
+        <p data-lang="ja" lang="ja">［一括解析］タブで、複数の画像列を同じ設定で順に解析できます。</p>
+        <p data-lang="en" lang="en">The <strong>Batch analysis</strong> tab processes multiple image sequences with the same settings.</p>
+      </article>
+      <article class="card">
+        <h3><span data-lang="ja" lang="ja">サブセットの比較（最適化）</span><span data-lang="en" lang="en">Subset comparison (Optimization)</span></h3>
+        <p data-lang="ja" lang="ja">［最適化］タブは、照合できた点の割合でサブセットの大きさを比べます。この割合は精度を表す値ではなく、推奨の大きさは自動では反映されません。</p>
+        <p data-lang="en" lang="en">The <strong>Optimization</strong> tab compares subset sizes by the share of points with usable matches. The share is not a measure of accuracy, and the suggested size is not applied automatically.</p>
+      </article>
+    </div>
+    <div class="mode-band">
+      <h3><span data-lang="ja" lang="ja">標準解析と研究モード</span><span data-lang="en" lang="en">Standard Mode and Lab Mode</span></h3>
+      <div class="grid-2">
+        <article class="card">
+          <h4><span data-lang="ja" lang="ja">標準解析（初期値）</span><span data-lang="en" lang="en">Standard Mode (default)</span></h4>
+          <p data-lang="ja" lang="ja">選んだ参照画像を最後まで使い、各点で前の画像の解を次の照合の出発点にします（逐次初期値更新）。</p>
+          <p data-lang="en" lang="en">Keeps the selected reference image fixed; each point starts the next match from its previous solution (<strong>Incremental initial guess</strong>).</p>
+        </article>
+        <article class="card">
+          <h4><span data-lang="ja" lang="ja">研究モード</span><span data-lang="en" lang="en">Lab Mode</span></h4>
+          <p data-lang="ja" lang="ja">前の画像を次の参照にする［逐次参照更新］、段階的解析、相関重み付き時系列推定など、実験的な機能を使えます。検証中の機能や使える条件が限られる機能を含むので、測定に使う前に内蔵のヘルプで適用条件を確かめてください。</p>
+          <p data-lang="en" lang="en">Adds experimental features such as <strong>Incremental correlation</strong> (the preceding image becomes the reference), progressive analysis, and correlation-weighted time-series estimation. Some are still under evaluation or apply only under limited conditions; see the built-in Help before using them for measurements.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--raised" id="benchmark" aria-labelledby="benchmark-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="benchmark-title"><span data-lang="ja" lang="ja">公開ベンチマーク</span><span data-lang="en" lang="en">Public benchmark</span></h2>
+    </div>
+    <!-- RELEASE -->
+    <p data-lang="ja" lang="ja">SHINARI-2D 1.28.6 を、国際デジタル画像相関学会（iDICs）の 2D DIC Challenge 1.0 と 2.0 の公式画像で評価しました。元画像は <a href="https://idics.org/challenge/">iDICs&nbsp;<span aria-hidden="true">↗</span></a> から入手でき、ここでは再配布していません。どの解析も、IC-GN によるサブピクセルの照合と 5 次の B スプライン補間を使い、GPU は使っていません。公表した値は補正前の変位とひずみです。</p>
+    <!-- RELEASE -->
+    <p data-lang="en" lang="en">SHINARI-2D 1.28.6 was evaluated on the official images of the International Digital Image Correlation Society (iDICs) 2D DIC Challenges 1.0 and 2.0. The source images are available from <a href="https://idics.org/challenge/">iDICs&nbsp;<span aria-hidden="true">↗</span></a> and are not redistributed here. Every analysis used template matching with IC-GN subpixel refinement and fifth-order B-spline interpolation, with GPU analysis off. Published scores use uncorrected displacement and strain.</p>
+
+    <div class="table-wrap table-wrap--wide" role="region" aria-labelledby="benchmark-title" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><span data-lang="ja" lang="ja">設計</span><span data-lang="en" lang="en">Design</span></th>
+            <th scope="col"><span data-lang="ja" lang="ja">対象</span><span data-lang="en" lang="en">Scope</span></th>
+            <th scope="col"><span data-lang="ja" lang="ja">主な設定</span><span data-lang="en" lang="en">Main settings</span></th>
+            <th scope="col"><span data-lang="ja" lang="ja">形状関数</span><span data-lang="en" lang="en">Shape function</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span data-lang="ja" lang="ja">Challenge 1 共通設定</span><span data-lang="en" lang="en">Challenge 1 common setting</span></th>
+            <td><span data-lang="ja" lang="ja">19 系列</span><span data-lang="en" lang="en">19 image series</span></td>
+            <td><span data-lang="ja" lang="ja">サブセット 41 px、出力間隔 20 px、探索半径 20 px（各軸）。参照は固定。Sample 8、9、12、13、17 は前の画像を参照にする逐次参照更新</span><span data-lang="en" lang="en">Subset 41 px, output spacing 20 px, search radius 20 px per axis. Fixed reference; the preceding image (sequential update) for Samples 8, 9, 12, 13, and 17</span></td>
+            <td><span data-lang="ja" lang="ja">一次</span><span data-lang="en" lang="en">First order</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-lang="ja" lang="ja">Challenge 1 系列別設定</span><span data-lang="en" lang="en">Challenge 1 condition-specific setting</span></th>
+            <td><span data-lang="ja" lang="ja">うち 9 系列</span><span data-lang="en" lang="en">9 of those series</span></td>
+            <td><span data-lang="ja" lang="ja">記録した手順に従い、系列ごとに出力間隔・参照・探索半径を変更</span><span data-lang="en" lang="en">Output spacing, reference, or search radius changed per series as the recorded protocol defines</span></td>
+            <td><span data-lang="ja" lang="ja">一次</span><span data-lang="en" lang="en">First order</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-lang="ja" lang="ja">Challenge 1 密な格子</span><span data-lang="en" lang="en">Challenge 1 dense-grid setting</span></th>
+            <td><span data-lang="ja" lang="ja">Sample 14–16</span><span data-lang="en" lang="en">Samples 14–16</span></td>
+            <td><span data-lang="ja" lang="ja">出力間隔 5 px。ほかは共通設定と同じ</span><span data-lang="en" lang="en">Output spacing 5 px; other settings equal the common setting</span></td>
+            <td><span data-lang="ja" lang="ja">一次</span><span data-lang="en" lang="en">First order</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Challenge 2</th>
+            <td><span data-lang="ja" lang="ja">星形の 6 画像 × サブセット 6 種</span><span data-lang="en" lang="en">Six star fields × six subset sizes</span></td>
+            <td><span data-lang="ja" lang="ja">サブセット 9、19、29、39、49、59 px、出力間隔 1 px、探索半径 4 px（各軸）</span><span data-lang="en" lang="en">Subset 9, 19, 29, 39, 49, 59 px; output spacing 1 px; search radius 4 px per axis</span></td>
+            <td><span data-lang="ja" lang="ja">二次</span><span data-lang="en" lang="en">Second order</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small" data-lang="ja" lang="ja">設計の違う結果は混ぜていません。Challenge 2 の形状関数（二次）は、それより前の結果を見た後で選んだものです。アプリの初期値は一次です。また、アプリの標準解析は常に［逐次初期値更新］を使いますが、このベンチマークでは使っていません。この違いが値に与える影響は測っていません。</p>
+    <p class="muted small" data-lang="en" lang="en">Results from different designs are not merged. The Challenge 2 shape function (second order) was chosen after earlier results had been viewed; the application's default is first order. Standard Mode in the application always uses <strong>Incremental initial guess</strong>, which this benchmark did not use; the effect of that difference on the scores was not measured.</p>
+
+    <h3 class="sub-head" id="c1-title"><span data-lang="ja" lang="ja">Challenge 1 の主な結果</span><span data-lang="en" lang="en">Selected Challenge 1 results</span></h3>
+    <div class="table-wrap table-wrap--wide" role="region" aria-labelledby="c1-title" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><span data-lang="ja" lang="ja">対象</span><span data-lang="en" lang="en">Case</span></th>
+            <th scope="col"><span data-lang="ja" lang="ja">設計</span><span data-lang="en" lang="en">Design</span></th>
+            <th scope="col"><span data-lang="ja" lang="ja">記録した結果</span><span data-lang="en" lang="en">Recorded result</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span data-lang="ja" lang="ja">低ノイズの並進、Sample 1</span><span data-lang="en" lang="en">Low-noise translation, Sample 1</span></th>
+            <td><span data-lang="ja" lang="ja">共通</span><span data-lang="en" lang="en">Common</span></td>
+            <td><span data-lang="ja" lang="ja">ベクトル RMSE の最大 0.00241 px、有効 11,501 / 11,520</span><span data-lang="en" lang="en">maximum vector RMSE 0.00241 px; valid 11,501 / 11,520 point-comparisons</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-lang="ja" lang="ja">高ノイズ・低コントラストの並進、Sample 2</span><span data-lang="en" lang="en">High-noise, low-contrast translation, Sample 2</span></th>
+            <td><span data-lang="ja" lang="ja">共通</span><span data-lang="en" lang="en">Common</span></td>
+            <td><span data-lang="ja" lang="ja">ベクトル RMSE の最大 0.160 px、有効 11,421 / 11,520</span><span data-lang="en" lang="en">maximum vector RMSE 0.160 px; valid 11,421 / 11,520</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-lang="ja" lang="ja">変位の段差、Sample 3b</span><span data-lang="en" lang="en">Displacement step, Sample 3b</span></th>
+            <td><span data-lang="ja" lang="ja">共通</span><span data-lang="en" lang="en">Common</span></td>
+            <td><span data-lang="ja" lang="ja">段差の偏りの絶対値の最大 0.000905 px、有効 2,640 / 2,640</span><span data-lang="en" lang="en">maximum absolute step bias 0.000905 px; valid 2,640 / 2,640 plateau points</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-lang="ja" lang="ja">既知の正弦状の場、Sample 14</span><span data-lang="en" lang="en">Known sinusoidal field, Sample 14</span></th>
+            <td><span data-lang="ja" lang="ja">密な格子</span><span data-lang="en" lang="en">Dense grid</span></td>
+            <td><span data-lang="ja" lang="ja">水平変位 RMSE 0.00965–0.0128 px、水平ひずみ RMSE 0.000439–0.000682、有効 117,000 / 117,000</span><span data-lang="en" lang="en">horizontal displacement RMSE 0.00965–0.0128 px; horizontal strain RMSE 0.000439–0.000682; valid 117,000 / 117,000</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-lang="ja" lang="ja">既知の勾配の場、Sample 15</span><span data-lang="en" lang="en">Known gradient field, Sample 15</span></th>
+            <td><span data-lang="ja" lang="ja">密な格子</span><span data-lang="en" lang="en">Dense grid</span></td>
+            <td><span data-lang="ja" lang="ja">垂直変位 RMSE 0.0469–0.0511 px、垂直ひずみ RMSE 0.00593–0.00596、有効 538,432 / 538,432</span><span data-lang="en" lang="en">vertical displacement RMSE 0.0469–0.0511 px; vertical strain RMSE 0.00593–0.00596; valid 538,432 / 538,432</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-lang="ja" lang="ja">実験画像（レーザー溶接の引張）、Sample 13</span><span data-lang="en" lang="en">Experimental laser-weld tensile sequence, Sample 13</span></th>
+            <td><span data-lang="ja" lang="ja">共通 → 系列別</span><span data-lang="en" lang="en">Common → condition-specific</span></td>
+            <td><span data-lang="ja" lang="ja">有限の変位が得られた割合 1.40%（2,436 / 173,400）→ 58.24%（100,996 / 173,400）。点ごとの真値がないので、精度ではなく欠測の比較</span><span data-lang="en" lang="en">finite displacement at 1.40% (2,436 / 173,400) → 58.24% (100,996 / 173,400) of planned point-comparisons; no pointwise truth, so this compares coverage, not accuracy</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <p data-lang="ja" lang="ja">RMSE は小さいほど良い値です。この報告の RMSE は、有効な点の誤差の二乗和を、計画した点の数で割っています。欠測の点は誤差に入らないので、RMSE は必ず有効な点の数と合わせて読んでください。範囲と最大は、系列の中の対象画像についての値です。</p>
+      <p data-lang="en" lang="en">Smaller RMSE is better. Every RMSE in the report sums squared errors over valid points but divides by planned points, so missing points add no error term; read each RMSE with its coverage. A maximum or a range is taken over the target images of the series.</p>
+    </div>
+
+    <h3 class="sub-head" id="c2-title"><span data-lang="ja" lang="ja">Challenge 2: サブセットの大きさと、ノイズ・細かさの関係</span><span data-lang="en" lang="en">Challenge 2: subset size, noise, and spatial detail</span></h3>
+    <figure class="fig" aria-labelledby="c2-title">
+      <div class="fig-card">
+        <div class="fig-panels">
+          <img data-lang="ja" lang="ja" src="assets/figures/benchmark-c2-l10.svg" width="499" height="423" loading="lazy" alt="グラフ: サブセットの大きさ（9–59 px）と 90% 回復周期 L10。Star 5 の変位（丸）と Star 6 のひずみ（四角）。値は下の表にあります">
+          <img data-lang="en" lang="en" src="assets/figures/benchmark-c2-l10.svg" width="499" height="423" loading="lazy" alt="Graph: subset size (9–59 px) versus 90% recovery period L10 for Star 5 displacement (circles) and Star 6 strain (squares). Values are in the table below">
+          <img data-lang="ja" lang="ja" src="assets/figures/benchmark-c2-noise-disp.svg" width="530" height="423" loading="lazy" alt="グラフ: サブセットの大きさと、Star 5 の変位のノイズの下限（px、対数軸）。値は下の表にあります">
+          <img data-lang="en" lang="en" src="assets/figures/benchmark-c2-noise-disp.svg" width="530" height="423" loading="lazy" alt="Graph: subset size versus noise-floor spread of Star 5 displacement (px, logarithmic axis). Values are in the table below">
+          <img data-lang="ja" lang="ja" src="assets/figures/benchmark-c2-noise-strain.svg" width="543" height="423" loading="lazy" alt="グラフ: サブセットの大きさと、Star 6 のひずみのノイズの下限（無次元、対数軸）。値は下の表にあります">
+          <img data-lang="en" lang="en" src="assets/figures/benchmark-c2-noise-strain.svg" width="543" height="423" loading="lazy" alt="Graph: subset size versus noise-floor spread of Star 6 strain (dimensionless, logarithmic axis). Values are in the table below">
+        </div>
+      </div>
+      <!-- RELEASE -->
+      <figcaption class="fig-caption"><span data-lang="ja" lang="ja">Star 5（変位）と Star 6（ひずみ）で、サブセットの大きさを 9–59 px に変えたときの 90% 回復周期（L10）とノイズの下限。どちらも小さいほど良い値です。SHINARI-2D 1.28.6、IC-GN、二次の形状関数、GPU なし。</span><span data-lang="en" lang="en">90% recovery period (L10) and noise-floor spread for Star 5 (displacement) and Star 6 (strain) at subset sizes from 9 to 59 px. Smaller is better for both. SHINARI-2D 1.28.6, IC-GN, second-order shape function, GPU off.</span></figcaption>
+    </figure>
+    <details class="disclosure">
+      <summary id="plotted-title"><span data-lang="ja" lang="ja">図の値を表で見る</span><span data-lang="en" lang="en">Show the plotted values</span></summary>
+      <div>
+        <div class="table-wrap table-wrap--mid" role="region" aria-labelledby="plotted-title" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="num"><span data-lang="ja" lang="ja">サブセット, px</span><span data-lang="en" lang="en">Subset, px</span></th>
+                <th scope="col" class="num">Star 5 L10, px</th>
+                <th scope="col" class="num"><span data-lang="ja" lang="ja">Star 5 ノイズの下限, px</span><span data-lang="en" lang="en">Star 5 noise-floor spread, px</span></th>
+                <th scope="col" class="num">Star 6 L10, px</th>
+                <th scope="col" class="num"><span data-lang="ja" lang="ja">Star 6 ノイズの下限（無次元）</span><span data-lang="en" lang="en">Star 6 noise-floor spread (dimensionless)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="num">9</td><td class="num">25.5</td><td class="num">0.0466</td><td class="num">21.5</td><td class="num">0.0130</td></tr>
+              <tr><td class="num">19</td><td class="num">24.9</td><td class="num">0.0165</td><td class="num">26.3</td><td class="num">0.00308</td></tr>
+              <tr><td class="num">29</td><td class="num">35.6</td><td class="num">0.0103</td><td class="num">35.8</td><td class="num">0.00159</td></tr>
+              <tr><td class="num">39</td><td class="num">47.4</td><td class="num">0.00745</td><td class="num">46.8</td><td class="num">0.000956</td></tr>
+              <tr><td class="num">49</td><td class="num">62.0</td><td class="num">0.00557</td><td class="num">58.1</td><td class="num">0.000647</td></tr>
+              <tr><td class="num">59</td><td class="num">71.9</td><td class="num">0.00470</td><td class="num">70.9</td><td class="num">0.000490</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <dl class="terms">
+      <div>
+        <dt><span data-lang="ja" lang="ja">90% 回復周期（L10）</span><span data-lang="en" lang="en">90% recovery period (L10)</span></dt>
+        <dd><span data-lang="ja" lang="ja">空間周期を長くしていったとき、与えた振幅の 90% を初めて回復する周期（px）。画像の中央の行の測定値から求めます。小さいほど細かい変形を捉えています。</span><span data-lang="en" lang="en">The spatial period (px) at which 90% of the imposed amplitude is first recovered as the period increases, evaluated along the central image row. Smaller means finer detail is recovered.</span></dd>
+      </div>
+      <div>
+        <dt><span data-lang="ja" lang="ja">ノイズの下限</span><span data-lang="en" lang="en">Noise-floor spread</span></dt>
+        <dd><span data-lang="ja" lang="ja">変形のない画像の組を解析したときの、同じ行・同じ量の標本標準偏差。</span><span data-lang="en" lang="en">The sample standard deviation of the same quantity along the same row of the undeformed image pair.</span></dd>
+      </div>
+    </dl>
+    <div class="table-wrap table-wrap--mid" role="region" aria-labelledby="c2-title" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><span data-lang="ja" lang="ja">場</span><span data-lang="en" lang="en">Field</span></th>
+            <th scope="col" class="num"><span data-lang="ja" lang="ja">サブセット</span><span data-lang="en" lang="en">Subset</span></th>
+            <th scope="col" class="num">L10</th>
+            <th scope="col" class="num"><span data-lang="ja" lang="ja">ノイズの下限</span><span data-lang="en" lang="en">Noise-floor spread</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><span data-lang="ja" lang="ja">変位、Star 5</span><span data-lang="en" lang="en">Displacement, Star 5</span></th><td class="num">9 px</td><td class="num">25.5 px</td><td class="num">0.0466 px</td></tr>
+          <tr><th scope="row"><span data-lang="ja" lang="ja">変位、Star 5</span><span data-lang="en" lang="en">Displacement, Star 5</span></th><td class="num">59 px</td><td class="num">71.9 px</td><td class="num">0.00470 px</td></tr>
+          <tr><th scope="row"><span data-lang="ja" lang="ja">ひずみ、Star 6</span><span data-lang="en" lang="en">Strain, Star 6</span></th><td class="num">9 px</td><td class="num">21.5 px</td><td class="num"><span data-lang="ja" lang="ja">0.0130（無次元）</span><span data-lang="en" lang="en">0.0130 (dimensionless)</span></td></tr>
+          <tr><th scope="row"><span data-lang="ja" lang="ja">ひずみ、Star 6</span><span data-lang="en" lang="en">Strain, Star 6</span></th><td class="num">59 px</td><td class="num">70.9 px</td><td class="num"><span data-lang="ja" lang="ja">0.000490（無次元）</span><span data-lang="en" lang="en">0.000490 (dimensionless)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p data-lang="ja" lang="ja">Star 5 と Star 6 では、サブセットを大きくするとノイズの下限は下がり、90% 回復周期は長くなりました。例外は Star 5 の 19 px（24.9 px）で、9 px（25.5 px）より長くなりませんでした。どちらの場でも、ノイズが最も小さく、かつ細かい変形の回復も最も良いサブセットはありませんでした。この観察はこの 2 つの場に限ったもので、どの画像にも最適なサブセットの大きさを決めるものではありません。</p>
+    <p data-lang="en" lang="en">Across the six tested subset sizes in Star 5 and Star 6, larger subsets gave lower noise-floor spread and a longer 90% recovery period, except that in Star 5 the period at 19 px (24.9 px) was not longer than at 9 px (25.5 px). In neither field was one tested size both the least noisy and the best at recovering fine spatial detail. This observation applies only to these two benchmark fields and does not define a universally optimal subset size.</p>
+    <p class="muted small" data-lang="ja" lang="ja">36 条件（6 画像 × 6 サブセット）のすべてで、L10 は試験した周期の範囲内で求まりました。変形のある画像の中央の行では、計画した 94,812 点のうち 94,810 点が有効でした。</p>
+    <p class="muted small" data-lang="en" lang="en">All 36 subset conditions gave an L10 within the tested period range. In the deformed images, 94,810 of 94,812 planned central-row points were valid.</p>
+
+    <h3 class="sub-head" id="cannot-title"><span data-lang="ja" lang="ja">この結果から言えないこと</span><span data-lang="en" lang="en">What these results do not show</span></h3>
+    <div class="note">
+      <ol data-lang="ja" lang="ja">
+        <li>新しい画像での精度は予測できません。iDICs による認証でもありません。</li>
+        <li>値は信頼区間のない点推定です。格子点とフレームは繰り返しの観測で、独立した試料ではありません。合否のしきい値は決めていません。</li>
+        <li>点ごとの真値がない実験画像の系列は、欠測の割合だけを示しています。</li>
+        <li>Sample 14 の空間分解能は公表していません。匿名の参加者 Code A について、論文（Reu et al., 2018）の Table 6 に載った値と、その参加者の提出結果に公式に配布された解析スクリプトの手順を当てた値が一致せず、新しく求めた値をどちらと比べるべきか決められないためです。</li>
+        <li>導入、画面の操作、一括解析は、このベンチマークでは試していません。</li>
+      </ol>
+      <ol data-lang="en" lang="en">
+        <li>They do not predict accuracy on new images and are not iDICs certification.</li>
+        <li>The scores are descriptive point estimates without confidence intervals; grid points and frames are repeated observations, not independent specimens. No numerical pass/fail threshold was set.</li>
+        <li>Experimental sequences without pointwise truth show coverage only.</li>
+        <li>Sample 14 spatial resolution is withheld: for the anonymized participant “Code A”, the values published in Table 6 of Reu et al. (2018) disagree with the values obtained by applying the officially distributed analysis script's procedure to that participant's submitted results, so it is unclear which a new value should be compared with.</li>
+        <li>The benchmark does not test installation, the graphical interface, or batch operation.</li>
+      </ol>
+    </div>
+    <ul class="link-row">
+      <!-- RELEASE -->
+      <li><a class="text-link" href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/Validation_Test_Dataset/idics_official_validation_v1/public_results/README.md"><span data-lang="ja" lang="ja">報告の全文（英語）</span><span data-lang="en" lang="en">Full report</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+      <!-- RELEASE -->
+      <li><a class="text-link" href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/Validation_Test_Dataset/idics_official_validation_v1/public_results/summary.json"><span data-lang="ja" lang="ja">全結果（summary.json）</span><span data-lang="en" lang="en">All result rows (summary.json)</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+      <!-- RELEASE -->
+      <li><a class="text-link" href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/Validation_Test_Dataset/idics_official_validation_v1/README.md"><span data-lang="ja" lang="ja">再評価の手順（英語）</span><span data-lang="en" lang="en">Re-evaluation guide</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="cautions" aria-labelledby="cautions-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="cautions-title"><span data-lang="ja" lang="ja">測定に使う前に</span><span data-lang="en" lang="en">Before you rely on a result</span></h2>
+    </div>
+    <div class="note-grid">
+      <div class="note">
+        <p data-lang="ja" lang="ja">相関値が高くても、変位やひずみが正確だとは限りません。</p>
+        <p data-lang="en" lang="en">A high correlation value alone does not prove that displacement or strain is accurate.</p>
+      </div>
+      <div class="note">
+        <p data-lang="ja" lang="ja">1 台のカメラでの測定では、カメラに近づく・遠ざかる動きも面内の変位として見えることがあります（<a href="https://doi.org/10.1016/j.optlaseng.2008.05.005">Sutton et al., 2008&nbsp;<span aria-hidden="true">↗</span></a>）。</p>
+        <p data-lang="en" lang="en">Motion toward or away from a single camera can appear as in-plane motion (<a href="https://doi.org/10.1016/j.optlaseng.2008.05.005">Sutton et al., 2008&nbsp;<span aria-hidden="true">↗</span></a>).</p>
+      </div>
+      <div class="note">
+        <p data-lang="ja" lang="ja">大きなサブセットや平滑化はノイズを減らす一方、細かい変形や短時間の変化を弱めることがあります。補正・フィルタの前の結果とも見比べてください。</p>
+        <p data-lang="en" lang="en">Larger subsets and smoothing reduce noise but can weaken fine or brief deformation. Compare with the results before correction and filtering.</p>
+      </div>
+      <div class="note">
+        <p data-lang="ja" lang="ja">同梱サンプルの変位は数式で与えたもので、画像から測定した結果ではありません。操作の練習には使えますが、測定精度の根拠にはなりません。</p>
+        <p data-lang="en" lang="en">The bundled sample's displacement was prescribed rather than measured from the images. Use it to learn the controls; it is not evidence of measurement accuracy.</p>
+      </div>
+    </div>
+    <p class="after-notes" data-lang="ja" lang="ja">結果を使う前に、自分の撮影条件で、スケール、向き、既知の動きを確かめてください。</p>
+    <p class="after-notes" data-lang="en" lang="en">Check scale, direction, and known motion under your imaging conditions before relying on a result.</p>
+  </div>
+</section>
+
+<section class="section section--raised" id="docs" aria-labelledby="docs-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="docs-title"><span data-lang="ja" lang="ja">文書と窓口</span><span data-lang="en" lang="en">Documentation and support</span></h2>
+    </div>
+    <div class="docs-grid">
+      <div class="docs-list">
+        <h3 class="sub-head"><span data-lang="ja" lang="ja">文書</span><span data-lang="en" lang="en">Documentation</span></h3>
+        <ul class="doc-links">
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/GETTING_STARTED_JA.md"><span data-lang="ja" lang="ja">導入ガイド（日本語）</span><span data-lang="en" lang="en">Getting-started guide (Japanese)</span>&nbsp;<span aria-hidden="true">↗</span></a><span class="desc" data-lang="ja" lang="ja">導入、サンプル、最初の解析、保存場所、うまくいかない場合</span></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/README.md"><span data-lang="ja" lang="ja">利用ガイド（英語）</span><span data-lang="en" lang="en">User guide (English)</span>&nbsp;<span aria-hidden="true">↗</span></a><span class="desc" data-lang="ja" lang="ja">必要な環境、解析の流れ、根拠と限界、保存と更新、報告、試験</span><span class="desc" data-lang="en" lang="en">requirements, workflows, measurement evidence and limits, storage, updates, reports, and software tests</span></li>
+          <li><span class="doc-name"><span data-lang="ja" lang="ja">アプリ内の［ヘルプ］タブ</span><span data-lang="en" lang="en">Built-in <strong>Help</strong> tab</span></span><span class="desc" data-lang="ja" lang="ja">簡易マニュアルと詳細マニュアル（F1／Shift+F1）</span><span class="desc" data-lang="en" lang="en">quick and detailed manuals (F1 / Shift+F1)</span></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/samples/README.md"><span data-lang="ja" lang="ja">同梱サンプルの説明</span><span data-lang="en" lang="en">Bundled sample guide</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/Validation_Test_Dataset/idics_official_validation_v1/public_results/README.md"><span data-lang="ja" lang="ja">公開ベンチマーク報告（英語）</span><span data-lang="en" lang="en">Public benchmark report</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/REFERENCES.md"><span data-lang="ja" lang="ja">実装・評価の出典の一覧（英語）</span><span data-lang="en" lang="en">References for the methods and the evaluation</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/THIRD_PARTY_LICENSES.md"><span data-lang="ja" lang="ja">第三者ライセンス（英語）</span><span data-lang="en" lang="en">Third-party notices</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="support">
+        <h3 class="sub-head"><span data-lang="ja" lang="ja">窓口</span><span data-lang="en" lang="en">Support</span></h3>
+        <ol data-lang="ja" lang="ja">
+          <li>非公開の報告・要望・質問は、アプリの［ヘルプ］メニューの［不具合報告・要望…］から送れます。送るのは入力した内容、アプリの版、選んだ PNG/JPEG 画像です。名前・返信先・画像は任意で、ログや解析データは自動では添付されません。</li>
+          <li>公開してよい報告は <a href="https://github.com/SHINARI-DIC/SHINARI-2D/issues">GitHub Issues&nbsp;<span aria-hidden="true">↗</span></a> へ。</li>
+          <li>脆弱性は、<a href="https://github.com/SHINARI-DIC/SHINARI-2D">リポジトリ&nbsp;<span aria-hidden="true">↗</span></a>の［Security］→［Report a vulnerability］から非公開で報告してください。</li>
+        </ol>
+        <ol data-lang="en" lang="en">
+          <li>For a private report, request, or question, use <strong>Help → Report a bug or request a feature…</strong> in the application. It sends what you enter, the application version, and any PNG/JPEG images you select. A name, reply address, and images are optional; the app does not attach logs or analysis data.</li>
+          <li>Use <a href="https://github.com/SHINARI-DIC/SHINARI-2D/issues">GitHub Issues&nbsp;<span aria-hidden="true">↗</span></a> for reports you can make public.</li>
+          <li>For a potential vulnerability, use the <a href="https://github.com/SHINARI-DIC/SHINARI-2D">repository's&nbsp;<span aria-hidden="true">↗</span></a> <strong>Security → Report a vulnerability</strong> form.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cite" aria-labelledby="cite-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="cite-title"><span data-lang="ja" lang="ja">引用とライセンス</span><span data-lang="en" lang="en">Citation and license</span></h2>
+    </div>
+    <p data-lang="ja" lang="ja">研究で使った場合は、使った版を引用してください。引用の情報はリポジトリの CITATION.cff にもあります（DOI は下の表）。</p>
+    <p data-lang="en" lang="en">If you use this software, please cite the exact release you used. The citation data are also in CITATION.cff in the repository (the DOIs are in the table below).</p>
+    <div class="table-wrap" role="region" aria-labelledby="cite-title" tabindex="0">
+      <table class="doi-table">
+        <thead>
+          <tr>
+            <th scope="col"><span data-lang="ja" lang="ja">用途</span><span data-lang="en" lang="en">Use</span></th>
+            <th scope="col">DOI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- RELEASE -->
+          <tr><td><span data-lang="ja" lang="ja">この版（1.28.6）を引用する</span><span data-lang="en" lang="en">Cite this release (1.28.6)</span></td><td><a href="https://doi.org/10.5281/zenodo.24852135"><code>10.5281/zenodo.24852135</code></a></td></tr>
+          <tr><td><span data-lang="ja" lang="ja">版を問わず SHINARI-2D を指す（最新版の記録へ転送）</span><span data-lang="en" lang="en">Refer to SHINARI-2D in general (resolves to the latest release)</span></td><td><a href="https://doi.org/10.5281/zenodo.24852134"><code>10.5281/zenodo.24852134</code></a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cite-block">
+      <h3 id="cite-text-title"><span data-lang="ja" lang="ja">引用文</span><span data-lang="en" lang="en">Citation text</span></h3>
+      <!-- RELEASE -->
+      <div class="code-box code-box--wrap" data-copy lang="en"><pre><code>Ito, S., Nishi, T., &amp; Yamaguchi, T. (2026). SHINARI-2D: Software Harnessing Images for Numerical Analysis and Result Interpretation (Version 1.28.6) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24852135</code></pre></div>
+    </div>
+    <div class="cite-block">
+      <h3 id="bibtex-title" lang="en">BibTeX</h3>
+      <!-- RELEASE -->
+      <div class="code-box" data-copy lang="en"><pre><code>@software{shinari2d_1_28_6,
+  author    = {Ito, Shin and Nishi, Toshiaki and Yamaguchi, Takeshi},
+  title     = {{SHINARI-2D}: Software Harnessing Images for Numerical Analysis and Result Interpretation},
+  version   = {1.28.6},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24852135},
+  url       = {https://github.com/SHINARI-DIC/SHINARI-2D}
+}</code></pre></div>
+    </div>
+    <p class="authors"><span data-lang="ja" lang="ja">著者: Shin Ito、Toshiaki Nishi、Takeshi Yamaguchi</span><span data-lang="en" lang="en">Authors: Shin Ito, Toshiaki Nishi, and Takeshi Yamaguchi</span><span class="affiliation" data-pending="affiliation"><span data-lang="ja" lang="ja">（東北大学大学院工学研究科）</span><span data-lang="en" lang="en"> (Graduate School of Engineering, Tohoku University)</span></span></p>
+    <div class="cite-block">
+      <h3><span data-lang="ja" lang="ja">ライセンス</span><span data-lang="en" lang="en">License</span></h3>
+      <p data-lang="ja" lang="ja">プロジェクトが所有するソースコード、文書、サンプル、素材は、ファイルに別の記載がない限り MIT ライセンスです。MIT ライセンスは、プロジェクトの名前や公式であることの表示までは扱いません。改変した版を公式の SHINARI-DIC の公開物として示したり、著者や所属機関の推薦を受けているように示したりしないでください。</p>
+      <p data-lang="en" lang="en">Project-owned source code, documentation, samples, and media are under the MIT License unless a file says otherwise. The MIT License does not address the project name or official status. Please do not present a modified copy as an official SHINARI-DIC release or imply endorsement by its authors or their institutions.</p>
+      <ul class="link-row">
+        <!-- RELEASE -->
+        <li><a class="text-link" href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/LICENSE" lang="en">LICENSE&nbsp;<span aria-hidden="true">↗</span></a></li>
+        <!-- RELEASE -->
+        <li><a class="text-link" href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/THIRD_PARTY_LICENSES.md"><span data-lang="ja" lang="ja">第三者ライセンス</span><span data-lang="en" lang="en">Third-party notices</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+        <!-- RELEASE -->
+        <li><a class="text-link" href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/CITATION.cff" lang="en">CITATION.cff&nbsp;<span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p class="footer-brand" lang="en">SHINARI</p>
+        <p lang="en">Software Harnessing Images for Numerical Analysis and Result Interpretation</p>
+        <p class="footer-credit"><span data-lang="ja" lang="ja">開発: Shin Ito、Toshiaki Nishi、Takeshi Yamaguchi</span><span data-lang="en" lang="en">Developed by Shin Ito, Toshiaki Nishi, and Takeshi Yamaguchi</span><span class="affiliation" data-pending="affiliation"><span data-lang="ja" lang="ja">（東北大学大学院工学研究科）</span><span data-lang="en" lang="en"> (Graduate School of Engineering, Tohoku University)</span></span></p>
+      </div>
+      <nav class="footer-col" aria-labelledby="ft-products">
+        <h2 class="footer-title" id="ft-products"><span data-lang="ja" lang="ja">製品</span><span data-lang="en" lang="en">Products</span></h2>
+        <ul>
+          <li><a href="shinari-2d.html" aria-current="page">SHINARI-2D</a></li>
+          <li><a href="shinari-3d.html">SHINARI-3D</a><span class="badge badge--dev"><span data-lang="ja" lang="ja">開発中</span><span data-lang="en" lang="en">In development</span></span></li>
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/releases">Releases&nbsp;<span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="ft-docs">
+        <h2 class="footer-title" id="ft-docs"><span data-lang="ja" lang="ja">資料</span><span data-lang="en" lang="en">Resources</span></h2>
+        <ul>
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D"><span data-lang="ja" lang="ja">GitHub リポジトリ</span><span data-lang="en" lang="en">GitHub repository</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/README.md"><span data-lang="ja" lang="ja">利用ガイド（英語）</span><span data-lang="en" lang="en">User guide (English)</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/GETTING_STARTED_JA.md"><span data-lang="ja" lang="ja">導入ガイド（日本語）</span><span data-lang="en" lang="en">Getting-started guide (Japanese)</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <!-- RELEASE -->
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/blob/v1.28.6/SHINARI-2D/Validation_Test_Dataset/idics_official_validation_v1/public_results/README.md"><span data-lang="ja" lang="ja">公開ベンチマーク報告</span><span data-lang="en" lang="en">Public benchmark report</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.24852134"><span data-lang="ja" lang="ja">Zenodo（DOI）</span><span data-lang="en" lang="en">Zenodo (DOI)</span>&nbsp;<span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/SHINARI-DIC/SHINARI-2D/issues">Issues&nbsp;<span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-bottom" lang="en">© 2026 Shin Ito, Toshiaki Nishi, and Takeshi Yamaguchi. MIT License.</p>
+  </div>
+</footer>
+</body>
+</html>
